@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengaturan Website - TRSTORE18 Admin</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #F3F4F6;
+            color: #101828;
+            font-family: Arial, sans-serif;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .admin-sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: #101828;
+            color: white;
+            padding: 25px 16px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-logo {
+            font-size: 25px;
+            font-weight: 900;
+            color: white;
+            text-decoration: none;
+            margin: 0 10px 35px;
+        }
+
+        .sidebar-logo span {
+            color: #3B82F6;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            color: #D0D5DD;
+            padding: 13px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #2563EB;
+            color: white;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 25px;
+        }
+
+        .sidebar-bottom a {
+            display: block;
+            padding: 12px 14px;
+            color: #D0D5DD;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .admin-content {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 7px;
+            font-size: 27px;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: #667085;
+        }
+
+        .settings-card {
+            background: white;
+            border: 1px solid #EAECF0;
+            border-radius: 13px;
+            padding: 25px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 8px rgba(16, 24, 40, .04);
+        }
+
+        .settings-heading {
+            padding-bottom: 17px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #EAECF0;
+        }
+
+        .settings-heading h2 {
+            margin: 0 0 6px;
+            font-size: 18px;
+        }
+
+        .settings-heading p {
+            margin: 0;
+            color: #667085;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #344054;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #D0D5DD;
+            border-radius: 8px;
+            background: white;
+            color: #101828;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .10);
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-help {
+            font-size: 12px;
+            color: #667085;
+            line-height: 1.5;
+        }
+
+        .alert {
+            padding: 14px 16px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background: #DCFCE7;
+            color: #166534;
+            border: 1px solid #BBF7D0;
+        }
+
+        .alert-error {
+            background: #FEE2E2;
+            color: #991B1B;
+            border: 1px solid #FECACA;
+        }
+
+        .logo-preview {
+            width: 180px;
+            min-height: 100px;
+            padding: 15px;
+            border: 1px dashed #D0D5DD;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F9FAFB;
+            margin-bottom: 12px;
+        }
+
+        .logo-preview img {
+            max-width: 100%;
+            max-height: 100px;
+            object-fit: contain;
+        }
+
+        .logo-placeholder {
+            font-size: 22px;
+            font-weight: 900;
+            color: #101828;
+        }
+
+        .logo-placeholder span {
+            color: #2563EB;
+        }
+
+        .color-control {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .color-control input[type="color"] {
+            width: 55px;
+            height: 43px;
+            padding: 3px;
+            border: 1px solid #D0D5DD;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .color-control input[type="text"] {
+            flex: 1;
+        }
+
+        .theme-preview {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #EAECF0;
+            margin-top: 20px;
+        }
+
+        .theme-preview-header {
+            padding: 18px;
+            color: white;
+            font-weight: 800;
+        }
+
+        .theme-preview-content {
+            padding: 20px;
+            background: #F9FAFB;
+            color: #101828;
+        }
+
+        .preview-button {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 7px;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .save-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .save-button {
+            border: none;
+            border-radius: 8px;
+            padding: 14px 24px;
+            background: #2563EB;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .save-button:hover {
+            background: #1D4ED8;
+        }
+
+        .reset-link {
+            color: #667085;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        @media(max-width:768px) {
+            .admin-layout {
+                flex-direction: column;
+            }
+
+            .admin-sidebar {
+                width: 100%;
+                min-width: 100%;
+                padding: 15px;
+            }
+
+            .sidebar-logo {
+                margin-bottom: 15px;
+            }
+
+            .sidebar-menu {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sidebar-bottom {
+                margin-top: 10px;
+            }
+
+            .admin-content {
+                padding: 18px;
+            }
+        }
+
+        @media(max-width:520px) {
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .settings-card {
+                padding: 18px;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .save-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="admin-layout">
+<aside class="admin-sidebar">
+<a href="index.html" class="sidebar-logo">TRSTORE<span>18</span></a>
+<nav class="sidebar-menu">
+<a href="index.html">Dashboard</a>
+<a href="products.html">Manajemen Produk</a>
+<a href="categories.html">Manajemen Kategori</a>
+<a href="orders.html">Manajemen Pesanan</a>
+<a href="reports.html">Laporan Keuangan</a>
+<a href="settings.html" class="active">Pengaturan Website</a>
+</nav>
+<div class="sidebar-bottom">
+<a href="../index.html" target="_blank">Lihat Website</a>
+<a href="../auth/logout.html">Logout</a>
+</div>
+</aside>
+<main class="admin-content">
+<div class="page-heading"><h1>Pengaturan Website</h1><p>Kelola identitas toko, logo, warna, dan tampilan TRSTORE18.</p></div>
+<div id="msg"></div>
+<form id="settingsForm">
+<section class="settings-card">
+<div class="settings-heading"><h2>Identitas Toko</h2><p>Atur informasi utama yang digunakan pada website.</p></div>
+<div class="settings-grid">
+<div class="form-group"><label>Nama Toko *</label><input type="text" name="store_name" class="form-control" required></div>
+<div class="form-group"><label>Nama Pemilik</label><input type="text" name="store_owner" class="form-control" ></div>
+<div class="form-group full-width"><label>Slogan Toko</label><input type="text" name="store_slogan" class="form-control"></div>
+<div class="form-group full-width"><label>Deskripsi Toko</label><textarea name="store_description" class="form-control"></textarea></div>
+</div></section>
+<section class="settings-card">
+<div class="settings-heading"><h2>Informasi Kontak dan Lokasi</h2><p>Informasi yang dapat dilihat oleh pelanggan.</p></div>
+<div class="settings-grid">
+<div class="form-group"><label>Email Toko</label><input type="email" name="store_email" class="form-control" ></div>
+<div class="form-group"><label>Nomor WhatsApp</label><input type="text" name="store_whatsapp" class="form-control" ></div>
+<div class="form-group full-width"><label>Alamat Toko</label><textarea name="store_address" class="form-control"></textarea></div>
+<div class="form-group full-width"><label>Link Google Maps</label><input type="url" name="store_maps" class="form-control" placeholder="https://maps.google.com/..."><div class="form-help">Masukkan link lokasi Google Maps toko.</div></div>
+</div></section>
+<section class="settings-card">
+<div class="settings-heading"><h2>Logo Website</h2><p>Upload logo untuk navbar, footer, dan halaman login.</p></div>
+<div class="settings-grid">
+<div class="form-group full-width"><label>Preview Logo Saat Ini</label>
+<div class="logo-preview" id="logo-preview"></div>
+<label for="store_logo">Upload Logo Baru</label>
+<input type="file" name="store_logo" id="store_logo" class="form-control" accept=".jpg,.jpeg,.png,.webp">
+<div class="form-help">Format JPG, PNG, atau WEBP. Maksimal 2 MB. Disarankan menggunakan logo transparan PNG.</div></div>
+<div class="form-group"><label>Ukuran Logo Navbar (px)</label><input type="number" name="logo_navbar_size" class="form-control" min="16" max="200"></div>
+<div class="form-group"><label>Ukuran Logo Footer (px)</label><input type="number" name="logo_footer_size" class="form-control" min="16" max="200"></div>
+<div class="form-group"><label>Ukuran Logo Login (px)</label><input type="number" name="logo_login_size" class="form-control" min="16" max="200"></div>
+<div class="form-group"><label>Teks Logo Jika Belum Upload</label><input type="text" name="logo_default" class="form-control" ></div>
+</div></section>
+<section class="settings-card">
+<div class="settings-heading"><h2>Warna dan Tema Website</h2><p>Atur warna utama dan kombinasi gradient untuk identitas visual toko.</p></div>
+<div class="settings-grid">
+<div class="form-group"><label>Primary Color</label><div class="color-control">
+<input type="color" class="color-picker" data-target="primary_color"><input type="text" name="primary_color" id="primary_color" class="form-control color-text" maxlength="7" pattern="#[0-9A-Fa-f]{6}" required></div></div>
+<div class="form-group"><label>Secondary Color</label><div class="color-control">
+<input type="color" class="color-picker" data-target="secondary_color"><input type="text" name="secondary_color" id="secondary_color" class="form-control color-text" maxlength="7" pattern="#[0-9A-Fa-f]{6}" required></div></div>
+<div class="form-group"><label>Accent Color</label><div class="color-control">
+<input type="color" class="color-picker" data-target="accent_color"><input type="text" name="accent_color" id="accent_color" class="form-control color-text" maxlength="7" pattern="#[0-9A-Fa-f]{6}" required></div></div>
+<div class="form-group"><label>Gradient Primary</label><div class="color-control">
+<input type="color" class="color-picker" data-target="gradient_primary"><input type="text" name="gradient_primary" id="gradient_primary" class="form-control color-text" maxlength="7" pattern="#[0-9A-Fa-f]{6}" required></div></div>
+<div class="form-group"><label>Gradient Secondary</label><div class="color-control">
+<input type="color" class="color-picker" data-target="gradient_secondary"><input type="text" name="gradient_secondary" id="gradient_secondary" class="form-control color-text" maxlength="7" pattern="#[0-9A-Fa-f]{6}" required></div></div>
+<div class="form-group"><label>Mode Tampilan</label>
+<select name="theme_mode" class="form-control"><option value="light">Light Mode</option><option value="dark">Dark Mode</option></select></div>
+</div>
+<div class="theme-preview">
+<div class="theme-preview-header" id="theme-preview-header">TRSTORE18 - Website Preview</div>
+<div class="theme-preview-content"><h3>Contoh Tampilan Website</h3><p>Ini merupakan preview kombinasi warna website.</p><span class="preview-button" id="theme-preview-button">Belanja Sekarang</span></div>
+</div></section>
+<section class="settings-card">
+<div class="settings-heading"><h2>Pengaturan Operasional Toko</h2><p>Atur mata uang dan biaya pengiriman default.</p></div>
+<div class="settings-grid">
+<div class="form-group"><label>Mata Uang</label><select name="currency" class="form-control"><option value="IDR">Rupiah (IDR)</option></select></div>
+<div class="form-group"><label>Biaya Pengiriman Default (Rp)</label><input type="number" name="shipping_cost" class="form-control" min="0" step="1"><div class="form-help">Nilai ini disimpan sebagai pengaturan biaya pengiriman default toko.</div></div>
+</div></section>
+<div class="settings-card"><div class="save-area">
+<div><strong>Simpan Pengaturan Website</strong><p style="margin:6px 0 0;color:#667085;font-size:13px">Pastikan semua informasi sudah benar sebelum menyimpan.</p></div>
+<button type="submit" class="save-button">Simpan Semua Pengaturan</button></div></div>
+</form>
+</main>
+</div>
+<script>window.ROOT='../';</script>
+<script src="../assets/js/app.js"></script>
+<script>
+TR.ready.then(() => {
+TR.Auth.require('admin');
+const { e, DB } = TR;
+const S = DB.data.settings, f = document.getElementById('settingsForm');
+const FIELDS = ['store_name','store_owner','store_slogan','store_description','store_email','store_whatsapp','store_address','store_maps','logo_default','logo_navbar_size','logo_footer_size','logo_login_size','primary_color','secondary_color','accent_color','gradient_primary','gradient_secondary','theme_mode','currency','shipping_cost'];
+FIELDS.forEach(k => { if (f[k]) f[k].value = S[k] ?? ''; });
+document.querySelectorAll('.color-picker').forEach(p => p.value = S[p.dataset.target] || '#000000');
+const ok = TR.flash('settings_success'), bad = TR.flash('settings_error');
+document.getElementById('msg').innerHTML = (ok ? `<div class="alert alert-success">${e(ok)}</div>` : '') + (bad ? `<div class="alert alert-error">${e(bad)}</div>` : '');
+const prev = document.getElementById('logo-preview');
+prev.innerHTML = S.store_logo ? `<img src="${e(TR.Files.url(S.store_logo))}" alt="Logo TRSTORE18" id="logo-image">` : '<div class="logo-placeholder" id="logo-placeholder">TRSTORE<span>18</span></div>';
+
+document.getElementById('store_logo').addEventListener('change', function () {
+  const file = this.files[0]; if (!file) return;
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) { alert('Format logo harus JPG, PNG, atau WEBP.'); this.value = ''; return; }
+  if (file.size > 2 * 1024 * 1024) { alert('Ukuran logo maksimal 2 MB.'); this.value = ''; return; }
+  const r = new FileReader(); r.onload = ev => { prev.innerHTML = ''; const i = document.createElement('img'); i.src = ev.target.result; i.alt = 'Preview Logo'; prev.appendChild(i); }; r.readAsDataURL(file);
+});
+document.querySelectorAll('.color-picker').forEach(p => p.addEventListener('input', () => { const t = document.getElementById(p.dataset.target); t.value = p.value.toUpperCase(); updateThemePreview(); }));
+document.querySelectorAll('.color-text').forEach(i => i.addEventListener('input', () => {
+  if (/^#[0-9A-Fa-f]{6}$/.test(i.value)) { const p = document.querySelector('.color-picker[data-target="' + i.id + '"]'); if (p) p.value = i.value; updateThemePreview(); } }));
+function updateThemePreview() {
+  const g = id => document.getElementById(id).value;
+  const h = document.getElementById('theme-preview-header'), b = document.getElementById('theme-preview-button');
+  h.style.background = 'linear-gradient(120deg, ' + g('gradient_primary') + ', ' + g('gradient_secondary') + ')';
+  b.style.background = g('secondary_color'); b.style.color = '#FFFFFF'; h.style.borderBottom = '4px solid ' + g('accent_color');
+}
+updateThemePreview();
+
+f.addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const n = {}; FIELDS.forEach(k => n[k] = (f[k].value || '').trim());
+  const errors = [];
+  if (n.store_name === '') errors.push('Nama toko wajib diisi.');
+  if (n.store_email !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(n.store_email)) errors.push('Format email toko tidak valid.');
+  if (n.store_maps !== '' && !TR.validUrl(n.store_maps)) errors.push('Link Google Maps harus berupa URL HTTP atau HTTPS yang valid.');
+  for (const k of ['logo_navbar_size', 'logo_footer_size', 'logo_login_size']) if (!/^\d+$/.test(n[k]) || +n[k] < 16 || +n[k] > 200) { errors.push('Ukuran logo harus antara 16 sampai 200 piksel.'); break; }
+  for (const k of ['primary_color', 'secondary_color', 'accent_color', 'gradient_primary', 'gradient_secondary']) { if (!/^#[0-9A-Fa-f]{6}$/.test(n[k])) { errors.push('Format warna tidak valid.'); break; } n[k] = n[k].toUpperCase(); }
+  if (!['light', 'dark'].includes(n.theme_mode)) errors.push('Mode tema tidak valid.');
+  if (n.currency !== 'IDR') errors.push('Mata uang tidak valid.');
+  if (n.shipping_cost === '' || isNaN(n.shipping_cost) || +n.shipping_cost < 0) errors.push('Biaya pengiriman tidak valid.');
+  const old = S.store_logo || ''; let logo = old;
+  const file = document.getElementById('store_logo').files[0];
+  if (file) {
+    const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[file.type];
+    if (file.size > 2 * 1024 * 1024) errors.push('Ukuran logo maksimal 2 MB.');
+    else if (!ext) errors.push('Logo harus berformat JPG, PNG, atau WEBP.');
+    else if (!errors.length) logo = await TR.Files.put(file, 'settings', ext);
+  }
+  if (errors.length) { TR.flash('settings_error', errors.join(' ')); location.reload(); return; }
+  Object.assign(S, n); S.store_logo = logo; DB.save();
+  if (logo !== old) TR.Files.del(old);
+  TR.flash('settings_success', 'Pengaturan website berhasil disimpan.'); location.reload();
+});
+});
+</script>
+</body>
+</html>

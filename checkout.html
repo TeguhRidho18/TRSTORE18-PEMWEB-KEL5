@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - TRSTORE18</title>
+<style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            color: #101828;
+        }
+
+        header {
+            background: #101828;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            margin-bottom: 25px;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,.04);
+        }
+
+        .panel h2 {
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-help {
+            display: block;
+            color: #667085;
+            margin-top: 7px;
+            line-height: 1.5;
+            font-size: 12px;
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .payment-option {
+            display: block;
+            cursor: pointer;
+        }
+
+        .payment-option input {
+            display: none;
+        }
+
+        .payment-card {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px 12px;
+            text-align: center;
+            transition: .2s;
+        }
+
+        .payment-option input:checked + .payment-card {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .payment-card img {
+            width: 100%;
+            height: 45px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .payment-card strong {
+            display: block;
+            font-size: 16px;
+        }
+
+        .payment-card span {
+            font-size: 12px;
+            color: #667085;
+        }
+
+        .bank-detail {
+            margin-top: 20px;
+            padding: 18px;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .bank-detail.active {
+            display: block;
+        }
+
+        .bank-detail p {
+            margin: 9px 0;
+            font-size: 14px;
+        }
+
+        .bank-number {
+            font-size: 21px !important;
+            font-weight: bold;
+            color: #2563eb;
+            letter-spacing: 1px;
+        }
+
+        .product-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 14px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .product-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .summary-total {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 18px;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .submit-button {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .submit-button:hover {
+            background: #1d4ed8;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #2563eb;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+
+        @media(max-width: 750px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+
+            .container {
+                margin-top: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <strong>TRSTORE18</strong>
+    <nav><a href="index.html">Home</a><a href="cart.html">Keranjang</a></nav>
+</header>
+<div class="container">
+    <a class="back-link" href="cart.html">← Kembali ke Keranjang</a>
+    <div class="page-title"><h1>Checkout</h1><p>Periksa pesanan dan pilih metode pembayaran.</p></div>
+    <div class="error" id="error" style="display:none"></div>
+    <form id="checkoutForm">
+        <div class="checkout-grid">
+            <div>
+                <div class="panel">
+                    <h2>Informasi Pengiriman</h2>
+                    <div class="form-group"><label>Nama Penerima</label><input type="text" name="customer_name" required></div>
+                    <div class="form-group"><label>Nomor WhatsApp</label><input type="text" name="customer_phone" required></div>
+                    <div class="form-group"><label>Alamat Lengkap</label><textarea name="shipping_address" required></textarea></div>
+                    <div class="form-group">
+                        <label>Link Google Maps (Titik Rumah)</label>
+                        <input type="url" name="customer_maps" placeholder="https://maps.app.goo.gl/..." maxlength="500" required>
+                        <small class="form-help">Buka Google Maps, pilih lokasi rumah, tekan Bagikan, lalu salin link dan tempelkan di sini.</small>
+                    </div>
+                </div>
+                <div class="panel">
+                    <h2>Pilih Metode Pembayaran</h2>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment_method" value="BCA" checked>
+                            <div class="payment-card"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Bank_Central_Asia.svg" alt="BCA"><strong>BCA</strong><span>Transfer Bank</span></div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment_method" value="DANA">
+                            <div class="payment-card"><img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg" alt="DANA"><strong>DANA</strong><span>Transfer E-Wallet</span></div>
+                        </label>
+                    </div>
+                    <div id="detail-bca" class="bank-detail">
+                        <h3>Informasi Rekening BCA</h3><p>Nama Bank: BCA</p><p>Nomor Rekening:</p>
+                        <p class="bank-number">0930125628</p><p>Atas Nama: <strong>Teguh Ridho</strong></p>
+                    </div>
+                    <div id="detail-dana" class="bank-detail">
+                        <h3>Informasi DANA</h3><p>Nomor DANA:</p>
+                        <p class="bank-number">+62 896-7113-2506</p><p>Atas Nama: <strong>Teguh Ridho</strong></p>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="panel">
+                    <h2>Ringkasan Pesanan</h2>
+                    <div id="summaryItems"></div>
+                    <div class="summary-line"><span>Subtotal</span><strong id="sSub"></strong></div>
+                    <div class="summary-line"><span>Ongkos Kirim</span><strong id="sShip"></strong></div>
+                    <div class="summary-line summary-total"><span>Total</span><strong id="sTotal"></strong></div>
+                    <button type="submit" class="submit-button">Buat Pesanan</button>
+                    <p style="font-size:12px;color:#667085;margin-top:12px;line-height:1.6">Pastikan data pengiriman dan metode pembayaran sudah benar. Pesanan akan dibuat dengan status menunggu pembayaran.</p>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<script>window.ROOT='';</script>
+<script src="assets/js/app.js"></script>
+<script>
+TR.ready.then(() => {
+const { e, rupiah, DB, Auth } = TR;
+const session = Auth.require('customer');
+const user = DB.find('users', session.user_id);
+if (!user) { document.body.textContent = 'Data pelanggan tidak ditemukan.'; return; }
+const cart = DB.t('carts').find(c => c.user_id === user.id);
+const getItems = () => cart ? DB.t('cart_items').filter(i => i.cart_id === cart.id).sort((a, b) => b.id - a.id)
+  .map(i => ({ ...i, p: DB.find('products', i.product_id) })).filter(i => i.p && i.p.status === 'active') : [];
+const items = getItems();
+if (!items.length) { location.replace('cart.html'); return; }
+const sc = DB.data.settings.shipping_cost;
+const shipping = sc !== '' && !isNaN(sc) ? parseFloat(sc) : 0;
+const subtotal = items.reduce((s, i) => s + i.p.price * i.quantity, 0);
+document.getElementById('summaryItems').innerHTML = items.map(i =>
+  `<div class="product-row"><div><strong>${e(i.p.name)}</strong><p>${i.quantity} × ${rupiah(i.p.price)}</p></div><strong>${rupiah(i.p.price * i.quantity)}</strong></div>`).join('');
+document.getElementById('sSub').textContent = rupiah(subtotal);
+document.getElementById('sShip').textContent = rupiah(shipping);
+document.getElementById('sTotal').textContent = rupiah(subtotal + shipping);
+
+const f = document.getElementById('checkoutForm');
+f.customer_name.value = user.name || ''; f.customer_phone.value = user.phone || ''; f.shipping_address.value = user.address || '';
+function updatePaymentDetail() {
+  const sel = f.querySelector('input[name="payment_method"]:checked');
+  document.getElementById('detail-bca').classList.remove('active');
+  document.getElementById('detail-dana').classList.remove('active');
+  if (sel) document.getElementById('detail-' + sel.value.toLowerCase()).classList.add('active');
+}
+f.querySelectorAll('input[name="payment_method"]').forEach(i => i.addEventListener('change', updatePaymentDetail));
+updatePaymentDetail();
+
+const err = document.getElementById('error');
+const fail = m => { err.textContent = m; err.style.display = ''; window.scrollTo(0, 0); };
+f.addEventListener('submit', ev => {
+  ev.preventDefault(); err.style.display = 'none';
+  const method = f.payment_method.value, name = f.customer_name.value.trim(), phone = f.customer_phone.value.trim(),
+        addr = f.shipping_address.value.trim(), maps = f.customer_maps.value.trim();
+  if (!['BCA', 'DANA'].includes(method)) return fail('Silakan pilih metode pembayaran.');
+  if (!name || !phone || !addr) return fail('Nama, nomor telepon, dan alamat wajib diisi.');
+  if (!maps || !TR.validUrl(maps)) return fail('Link Google Maps tidak valid. Silakan masukkan link lokasi rumah.');
+  const cur = getItems();
+  if (!cur.length) return fail('Keranjang belanja kosong.');
+  let fresh = 0;
+  for (const i of cur) { if (i.quantity > i.p.stock) return fail('Stok produk ' + i.p.name + ' tidak mencukupi.'); fresh += i.p.price * i.quantity; }
+  const total = fresh + shipping;
+  const d = new Date(), ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+  const orderNumber = 'TRS-' + ymd + '-' + TR.hex(3).toUpperCase();
+  const order = DB.insert('orders', { order_number: orderNumber, user_id: user.id, customer_name: name, customer_email: user.email, customer_phone: phone,
+    shipping_address: addr, customer_maps: maps, subtotal: fresh, shipping_cost: shipping, total_amount: total, payment_method: method,
+    payment_status: 'pending', order_status: 'pending', notes: null });
+  cur.forEach(i => DB.insert('order_items', { order_id: order.id, product_id: i.p.id, product_name: i.p.name, product_price: i.p.price, quantity: i.quantity, subtotal: i.p.price * i.quantity }));
+  DB.insert('payments', { order_id: order.id, payment_reference: orderNumber, payment_method: method, amount: total, payment_status: 'pending',
+    proof_image: null, admin_note: null, submitted_at: null, verified_by: null, verified_at: null, paid_at: null });
+  DB.remove('cart_items', i => i.cart_id === cart.id);
+  location.href = 'customer/payment.html?id=' + order.id;
+});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produk - TRSTORE18</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+        .product-detail-section {
+            padding: 50px 0;
+            background: #f9fafb;
+            min-height: 70vh;
+        }
+
+        .breadcrumb {
+            margin-bottom: 25px;
+            color: #667085;
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .product-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .product-gallery {
+            background: white;
+            padding: 20px;
+            border-radius: 18px;
+            border: 1px solid #eaecf0;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 420px;
+            object-fit: contain;
+            background: #f9fafb;
+            border-radius: 12px;
+        }
+
+        .thumbnail-list {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            margin-top: 18px;
+            padding-bottom: 5px;
+        }
+
+        .thumbnail {
+            width: 85px;
+            height: 85px;
+            flex-shrink: 0;
+            object-fit: contain;
+            background: #f9fafb;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .thumbnail.active {
+            border-color: #2563eb;
+        }
+
+        .product-information {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            border: 1px solid #eaecf0;
+        }
+
+        .product-category {
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .product-title {
+            font-size: 30px;
+            margin: 12px 0;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-size: 30px;
+            font-weight: 800;
+            color: #2563eb;
+            margin: 20px 0;
+        }
+
+        .product-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .meta-item {
+            background: #f3f4f6;
+            padding: 8px 13px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .product-description {
+            margin-top: 25px;
+            line-height: 1.8;
+            color: #475467;
+            white-space: pre-line;
+        }
+
+        .stock-info {
+            margin: 15px 0;
+            font-weight: 600;
+        }
+
+        .quantity-input {
+            width: 100px;
+            padding: 12px;
+            border: 1px solid #d0d5dd;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+
+        .add-cart-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all .25s ease;
+        }
+
+        .add-cart-button:hover {
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, .25);
+        }
+
+        .add-cart-button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .specifications {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #eaecf0;
+        }
+
+        .specifications h3 {
+            margin-bottom: 12px;
+        }
+
+        .specifications-content {
+            white-space: pre-line;
+            color: #475467;
+            line-height: 1.8;
+        }
+
+        @media(max-width: 768px) {
+            .product-detail-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .main-image {
+                height: 300px;
+            }
+
+            .product-information {
+                padding: 22px;
+            }
+
+            .product-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="container navbar-content">
+        <a href="index.html" class="logo">TRSTORE<span>18</span></a>
+        <a href="index.html#produk" class="btn btn-outline">Kembali ke Katalog</a>
+    </div>
+</nav>
+<div id="notFound" style="display:none;padding:30px"></div>
+<section class="product-detail-section" id="detail" style="display:none">
+    <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <a href="index.html#produk">Katalog Laptop</a> / <span id="crumb"></span></div>
+        <div class="product-detail-grid">
+            <div class="product-gallery" id="gallery"></div>
+            <div class="product-information">
+                <span class="product-category" id="category"></span>
+                <h1 class="product-title" id="title"></h1>
+                <div class="product-price" id="price"></div>
+                <div class="product-meta"><span class="meta-item" id="brand"></span><span class="meta-item" id="cond"></span></div>
+                <p class="stock-info" id="stock"></p>
+                <div id="buyBox"></div>
+                <div class="product-description"><h3>Deskripsi Produk</h3><span id="desc"></span></div>
+                <div class="specifications"><h3>Spesifikasi Laptop</h3><div class="specifications-content" id="specs"></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+<script>window.ROOT='';</script>
+<script src="assets/js/app.js"></script>
+<script>
+TR.ready.then(() => {
+const { e, rupiah, DB, Auth, COND } = TR;
+const id = parseInt(TR.qs('id'), 10);
+const p = DB.t('products').find(x => x.id === id && x.status === 'active');
+if (!p) { const n = document.getElementById('notFound'); n.style.display = ''; n.textContent = id ? 'Produk tidak ditemukan atau sudah tidak tersedia.' : 'Produk tidak ditemukan.'; return; }
+document.getElementById('detail').style.display = '';
+document.title = p.name + ' - TRSTORE18';
+const cat = DB.find('categories', p.category_id);
+let gal = TR.gallery(p.id).map(g => g.image);
+if (!gal.length && p.image) gal = [p.image];
+const set = (i, v) => document.getElementById(i).textContent = v;
+set('crumb', p.name); set('category', cat ? cat.name : 'Laptop'); set('title', p.name); set('price', rupiah(p.price));
+set('brand', 'Brand: ' + (p.brand || '-')); set('cond', 'Kondisi: ' + (COND[p.condition_type] || TR.ucfirst(p.condition_type)));
+set('desc', p.description || 'Belum ada deskripsi produk.'); set('specs', p.specifications || 'Spesifikasi belum tersedia.');
+document.getElementById('stock').innerHTML = p.stock > 0 ? `<span style="color:#16a34a">Stok tersedia: ${p.stock}</span>` : '<span style="color:#dc2626">Stok habis</span>';
+const g = document.getElementById('gallery');
+if (gal.length) {
+  g.innerHTML = `<img src="${e(TR.productImgUrl(gal[0]))}" alt="${e(p.name)}" class="main-image" id="mainProductImage">` +
+    (gal.length > 1 ? `<div class="thumbnail-list">${gal.map((x, i) => `<img src="${e(TR.productImgUrl(x))}" alt="Foto produk ${i + 1}" class="thumbnail ${i === 0 ? 'active' : ''}">`).join('')}</div>` : '');
+  g.querySelectorAll('.thumbnail').forEach(t => t.addEventListener('click', () => {
+    document.getElementById('mainProductImage').src = t.src;
+    g.querySelectorAll('.thumbnail').forEach(i => i.classList.remove('active')); t.classList.add('active'); }));
+} else g.innerHTML = '<div class="main-image" style="display:flex;align-items:center;justify-content:center;">Foto belum tersedia</div>';
+const box = document.getElementById('buyBox');
+if (p.stock > 0) {
+  box.innerHTML = `<form id="addForm"><label for="quantity">Jumlah Pembelian</label><br>
+    <input type="number" id="quantity" class="quantity-input" value="1" min="1" max="${p.stock}" required>
+    <button type="submit" class="add-cart-button">+ Tambahkan ke Keranjang</button></form>`;
+  document.getElementById('addForm').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const u = Auth.user();
+    if (!u || u.user_role !== 'customer') { location.href = 'auth/login.html'; return; }
+    TR.flash('cart', JSON.stringify({ action: 'add', product_id: p.id, quantity: parseInt(document.getElementById('quantity').value, 10) || 1 }));
+    location.href = 'cart.html';
+  });
+} else box.innerHTML = '<button class="add-cart-button" disabled>Stok Habis</button>';
+});
+</script>
+</body>
+</html>

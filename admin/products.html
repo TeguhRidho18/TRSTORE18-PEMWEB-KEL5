@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manajemen Produk - TRSTORE18</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+body {
+    margin: 0;
+    background: #F3F4F6;
+    font-family: Arial, sans-serif;
+    color: #101828;
+}
+
+.product-admin {
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.admin-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+.admin-button {
+    display: inline-block;
+    padding: 11px 17px;
+    border: 0;
+    border-radius: 8px;
+    background: #2563EB;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.secondary { background: #667085; }
+.danger { background: #DC2626; }
+
+.product-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.full { grid-column: 1 / -1; }
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D0D5DD;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.form-group textarea {
+    min-height: 90px;
+}
+
+.message {
+    padding: 14px;
+    border-radius: 8px;
+    background: #ECFDF3;
+    color: #027A48;
+    margin-bottom: 18px;
+}
+
+.error {
+    background: #FEF3F2;
+    color: #B42318;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.gallery-item {
+    border: 2px solid #EAECF0;
+    border-radius: 12px;
+    padding: 8px;
+    background: white;
+    text-align: center;
+}
+
+.gallery-item.primary {
+    border: 3px solid #2563EB;
+    background: #EFF6FF;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 115px;
+    object-fit: contain;
+    border-radius: 7px;
+    background: #F3F4F6;
+}
+
+.gallery-item button {
+    width: 100%;
+    margin-top: 7px;
+    padding: 8px;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.primary-label {
+    display: block;
+    margin-top: 7px;
+    color: #2563EB;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.gallery-item .choose-button {
+    background: #EAECF0;
+    color: #344054;
+}
+
+.gallery-item .delete-button {
+    background: #FEE4E2;
+    color: #B42318;
+}
+
+.preview-item {
+    cursor: pointer;
+}
+
+.preview-item.selected {
+    border: 3px solid #2563EB;
+    background: #EFF6FF;
+}
+
+.preview-item img {
+    width: 100%;
+    height: 115px;
+    object-fit: contain;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #EAECF0;
+}
+
+th { background: #F9FAFB; }
+
+.product-thumb {
+    width: 65px;
+    height: 55px;
+    object-fit: contain;
+    border-radius: 7px;
+    background: #F3F4F6;
+}
+
+.action-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.action-links a {
+    color: #2563EB;
+    text-decoration: none;
+}
+
+.action-links button {
+    border: 0;
+    background: none;
+    color: #DC2626;
+    cursor: pointer;
+}
+
+@media(max-width: 650px) {
+    .product-form { grid-template-columns: 1fr; }
+    .full { grid-column: auto; }
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+<body>
+<div class="product-admin">
+    <div class="page-header">
+        <div><h1>Manajemen Produk</h1><p>Kelola produk dan galeri foto laptop TRSTORE18.</p></div>
+        <a href="index.html" class="admin-button secondary">Dashboard</a>
+    </div>
+    <div id="msg"></div>
+    <section class="admin-card" id="form-produk">
+        <h2 id="formTitle"></h2>
+        <form id="productForm" class="product-form">
+            <input type="hidden" name="primary_upload_index" id="primaryUploadIndex" value="0">
+            <div class="form-group"><label>Nama Laptop *</label><input type="text" name="name" required></div>
+            <div class="form-group"><label>Kategori *</label><select name="category_id" required></select></div>
+            <div class="form-group"><label>Brand</label><input type="text" name="brand"></div>
+            <div class="form-group"><label>Harga (Rp) *</label><input type="number" name="price" min="1" required></div>
+            <div class="form-group"><label>Stok *</label><input type="number" name="stock" min="0" required value="0"></div>
+            <div class="form-group"><label>Kondisi</label>
+                <select name="condition_type"><option value="new">Baru</option><option value="used" selected>Bekas</option><option value="refurbished">Refurbished</option></select></div>
+            <div class="form-group"><label>Status</label>
+                <select name="status"><option value="active">Aktif</option><option value="inactive">Nonaktif</option></select></div>
+            <div class="form-group"><label>Upload Foto Laptop (maks. 10 foto)</label>
+                <input type="file" name="images" id="imageInput" accept="image/jpeg,image/png,image/webp" multiple>
+                <small>Maksimal 2 MB per foto. Klik preview foto untuk memilih foto utama.</small></div>
+            <div class="form-group full"><label>Deskripsi Produk</label><textarea name="description"></textarea></div>
+            <div class="form-group full"><label>Spesifikasi Laptop</label><textarea name="specifications"></textarea></div>
+            <div class="form-group full"><label><input type="checkbox" name="is_featured" value="1"> Jadikan produk unggulan</label></div>
+            <div class="full"><h3>Preview Foto Baru</h3><p id="previewInfo">Belum ada foto yang dipilih.</p><div class="gallery-grid" id="newImagePreview"></div></div>
+            <div class="form-group full"><div class="form-actions">
+                <button type="submit" class="admin-button" id="submitBtn"></button>
+                <a href="products.html" class="admin-button secondary" id="cancelBtn" style="display:none">Batal Edit</a></div></div>
+        </form>
+        <div id="galleryBox"></div>
+    </section>
+    <section class="admin-card">
+        <h2>Daftar Produk</h2>
+        <div class="table-wrapper"><table>
+            <thead><tr><th>Foto Utama</th><th>Nama Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="rows"></tbody></table></div>
+    </section>
+</div>
+<script>window.ROOT='../';</script>
+<script src="../assets/js/app.js"></script>
+<script>
+TR.ready.then(() => {
+TR.Auth.require('admin');
+const { e, rupiah, DB } = TR;
+let message = TR.flash('product'), error = '';
+const editId = parseInt(TR.qs('edit'), 10) || 0;
+const f = document.getElementById('productForm');
+const go = m => { TR.flash('product', m); location.href = 'products.html'; };
+const MIME = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+
+f.category_id.innerHTML = '<option value="">Pilih kategori</option>' + DB.t('categories').slice().sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${c.id}">${e(c.name)}</option>`).join('');
+const ep = editId ? DB.find('products', editId) : null;
+document.getElementById('formTitle').textContent = ep ? 'Edit Produk' : 'Tambah Produk Baru';
+document.getElementById('submitBtn').textContent = ep ? 'Simpan Perubahan' : 'Tambah Produk';
+document.getElementById('cancelBtn').style.display = ep ? '' : 'none';
+if (ep) {
+  ['name', 'category_id', 'brand', 'price', 'stock', 'condition_type', 'status', 'description', 'specifications'].forEach(k => f[k].value = ep[k] ?? '');
+  f.is_featured.checked = !!ep.is_featured;
+}
+
+/* preview foto baru */
+const input = document.getElementById('imageInput'), pc = document.getElementById('newImagePreview'), pinfo = document.getElementById('previewInfo'), pidx = document.getElementById('primaryUploadIndex');
+input.addEventListener('change', function () {
+  pc.innerHTML = ''; pidx.value = '0';
+  const files = Array.from(this.files);
+  if (!files.length) { pinfo.textContent = 'Belum ada foto yang dipilih.'; return; }
+  if (files.length > 10) { alert('Maksimal pilih 10 foto sekaligus.'); this.value = ''; pinfo.textContent = 'Belum ada foto yang dipilih.'; return; }
+  pinfo.textContent = files.length + ' foto dipilih. Klik foto untuk memilih foto utama.';
+  files.forEach((file, index) => {
+    const card = document.createElement('div'); card.className = 'gallery-item preview-item' + (index === 0 ? ' selected' : '');
+    const img = document.createElement('img'); img.src = URL.createObjectURL(file);
+    const label = document.createElement('div'); label.textContent = index === 0 ? '★ FOTO UTAMA' : 'Foto ' + (index + 1);
+    label.style.cssText = 'margin-top:7px;font-size:12px;font-weight:bold';
+    card.append(img, label);
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.preview-item').forEach(i => { i.classList.remove('selected'); i.querySelector('div').textContent = 'Klik untuk pilih utama'; });
+      card.classList.add('selected'); label.textContent = '★ FOTO UTAMA'; pidx.value = index; });
+    pc.appendChild(card);
+  });
+});
+
+/* simpan produk */
+f.addEventListener('submit', async ev => {
+  ev.preventDefault(); error = '';
+  try {
+    const name = f.name.value.trim(), categoryId = parseInt(f.category_id.value, 10), brand = f.brand.value.trim(),
+      description = f.description.value.trim(), specifications = f.specifications.value.trim(),
+      price = parseFloat(f.price.value), stock = parseInt(f.stock.value, 10),
+      cond = f.condition_type.value, status = f.status.value, featured = f.is_featured.checked ? 1 : 0;
+    if (!name || !categoryId || isNaN(price) || price <= 0 || isNaN(stock) || stock < 0) throw new Error('Nama, kategori, harga, dan stok wajib diisi dengan benar.');
+    if (!['new', 'used', 'refurbished'].includes(cond)) throw new Error('Kondisi produk tidak valid.');
+    if (!['active', 'inactive'].includes(status)) throw new Error('Status produk tidak valid.');
+    if (!DB.find('categories', categoryId)) throw new Error('Kategori tidak ditemukan.');
+    const base = TR.slugify(name); if (!base) throw new Error('Nama produk tidak valid.');
+    let slug = base, n = 1; while (DB.t('products').some(p => p.slug === slug && p.id !== editId)) slug = base + '-' + n++;
+    // validasi foto sebelum menyimpan apa pun
+    const files = Array.from(f.images.files);
+    const existing = editId ? DB.t('product_images').filter(i => i.product_id === editId).length : 0;
+    if (existing + files.length > 10) throw new Error('Maksimal 10 foto untuk satu produk. Foto saat ini: ' + existing + '.');
+    for (const file of files) { if (file.size > 2 * 1024 * 1024) throw new Error('Setiap foto maksimal 2 MB.'); if (!MIME[file.type]) throw new Error('Format foto harus JPG, PNG, atau WEBP.'); }
+    let product;
+    if (editId) { product = DB.find('products', editId); Object.assign(product, { category_id: categoryId, name, slug, brand, description, specifications, price, stock, condition_type: cond, status, is_featured: featured }); DB.save(); }
+    else product = DB.insert('products', { category_id: categoryId, name, slug, brand, description, specifications, price, stock, condition_type: cond, status, is_featured: featured, image: null });
+    if (files.length) {
+      const sel = parseInt(f.primary_upload_index.value, 10) || 0; let primaryId = null;
+      for (let i = 0; i < files.length; i++) {
+        const key = await TR.Files.put(files[i], 'products', MIME[files[i].type]);
+        const row = DB.insert('product_images', { product_id: product.id, image: key, is_primary: 0, sort_order: existing + i + 1 });
+        if (primaryId === null) primaryId = row.id; if (i === sel) primaryId = row.id;
+      }
+      DB.t('product_images').filter(i => i.product_id === product.id).forEach(i => i.is_primary = i.id === primaryId ? 1 : 0); DB.save();
+    }
+    TR.syncPrimary(product.id);
+    go(editId ? 'Produk berhasil diperbarui.' : 'Produk berhasil ditambahkan.');
+  } catch (ex) { error = ex.message; render(); window.scrollTo(0, 0); }
+});
+
+/* galeri tersimpan */
+function renderGallery() {
+  const box = document.getElementById('galleryBox'); if (!ep) { box.innerHTML = ''; return; }
+  const imgs = DB.t('product_images').filter(i => i.product_id === ep.id).sort((a, b) => a.sort_order - b.sort_order || a.id - b.id);
+  box.innerHTML = `<hr><h3>Galeri Foto Tersimpan (${imgs.length}/10)</h3><p>Klik tombol pada foto untuk menjadikannya foto utama katalog.</p>
+  <div class="gallery-grid">${imgs.map(i => `<div class="gallery-item ${i.is_primary ? 'primary' : ''}"><img src="${e(TR.productImgUrl(i.image))}" alt="Foto produk">
+    ${i.is_primary ? '<span class="primary-label">★ FOTO UTAMA</span>' : `<form class="setp" data-id="${i.id}"><button class="choose-button" type="submit">Jadikan Foto Utama</button></form>`}
+    <form class="delimg" data-id="${i.id}"><button class="delete-button" type="submit">Hapus Foto</button></form></div>`).join('')}</div>`;
+  box.querySelectorAll('.setp').forEach(x => x.addEventListener('submit', ev => { ev.preventDefault();
+    DB.t('product_images').filter(i => i.product_id === ep.id).forEach(i => i.is_primary = i.id === +x.dataset.id ? 1 : 0); DB.save();
+    TR.syncPrimary(ep.id); go('Foto utama berhasil diganti.'); }));
+  box.querySelectorAll('.delimg').forEach(x => x.addEventListener('submit', ev => { ev.preventDefault(); if (!confirm('Hapus foto ini?')) return;
+    const img = DB.find('product_images', x.dataset.id); TR.Files.del(img.image);
+    DB.remove('product_images', i => i.id === img.id);
+    const rest = TR.gallery(ep.id); if (rest.length && !rest.some(i => i.is_primary)) { rest.sort((a, b) => a.sort_order - b.sort_order || a.id - b.id)[0].is_primary = 1; DB.save(); }
+    TR.syncPrimary(ep.id); go('Foto berhasil dihapus.'); }));
+}
+
+/* daftar produk */
+function render() {
+  document.getElementById('msg').innerHTML = (message ? `<div class="message">${e(message)}</div>` : '') + (error ? `<div class="message error">${e(error)}</div>` : '');
+  const prods = DB.t('products').slice().sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id);
+  document.getElementById('rows').innerHTML = prods.length ? prods.map(p => { const c = DB.find('categories', p.category_id);
+    return `<tr><td>${p.image ? `<img class="product-thumb" src="${e(TR.productImgUrl(p.image))}" alt="${e(p.name)}">` : 'Belum ada foto'}</td>
+    <td>${e(p.name)}</td><td>${e(c ? c.name : '-')}</td><td>${rupiah(p.price)}</td><td>${p.stock}</td><td>${e(p.status)}</td>
+    <td><div class="action-links"><a href="products.html?edit=${p.id}#form-produk">Edit</a>
+    <form class="delprod" data-id="${p.id}"><button type="submit">Hapus</button></form></div></td></tr>`; }).join('')
+    : '<tr><td colspan="7">Belum ada produk.</td></tr>';
+  document.querySelectorAll('.delprod').forEach(x => x.addEventListener('submit', ev => { ev.preventDefault(); if (!confirm('Yakin ingin menghapus produk ini?')) return;
+    const id = +x.dataset.id;
+    if (DB.t('order_items').some(i => i.product_id === id) || DB.t('cart_items').some(i => i.product_id === id)) {
+      DB.find('products', id).status = 'inactive'; DB.save(); go('Produk dinonaktifkan karena sudah digunakan dalam transaksi atau keranjang.'); return; }
+    DB.t('product_images').filter(i => i.product_id === id).forEach(i => TR.Files.del(i.image));
+    DB.remove('product_images', i => i.product_id === id); DB.remove('products', p => p.id === id); go('Produk berhasil dihapus.'); }));
+}
+render(); renderGallery();
+});
+</script>
+</body>
+</html>

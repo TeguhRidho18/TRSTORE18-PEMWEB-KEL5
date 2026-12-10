@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRSTORE18 - Premium Laptop Store</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+        .product-condition {
+            display: inline-block;
+            background: #eff6ff;
+            color: #2563eb;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+
+        .product-stock {
+            color: #667085;
+            font-size: 13px;
+            margin: 5px 0 12px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .product-actions .btn {
+            flex: 1;
+            text-align: center;
+        }
+
+        .cart-nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media(max-width: 768px) {
+            .product-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">TRSTORE<span>18</span></a>
+        <div class="nav-links">
+            <a href="index.html#home">Home</a>
+            <a href="index.html#kategori">Kategori</a>
+            <a href="index.html#produk">Produk</a>
+            <a href="index.html#tentang">Tentang Kami</a>
+            <a href="index.html#kontak">Kontak</a>
+            <a href="index.html#lokasi">Lokasi Store</a>
+        </div>
+        <div class="nav-actions" id="navActions"></div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <span class="hero-label">LAPTOP STORE</span>
+            <h1>Temukan Laptop Terbaik <span>Untuk Kebutuhanmu.</span></h1>
+            <p><span data-s="store_slogan"></span> Temukan pilihan laptop berkualitas dengan harga terbaik hanya di <span data-s="store_name"></span>.</p>
+            <div class="hero-buttons">
+                <a href="#produk" class="btn btn-primary">Lihat Katalog</a>
+                <a href="#" id="waLink" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Hubungi WhatsApp</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section class="container">
+    <div class="features">
+        <div class="feature-card"><h3>✦ Laptop Berkualitas</h3><p>Pilihan laptop yang dikurasi untuk kebutuhan pelanggan.</p></div>
+        <div class="feature-card"><h3>✦ Harga Kompetitif</h3><p>Dapatkan laptop dengan harga yang bersahabat.</p></div>
+        <div class="feature-card"><h3>✦ Pelayanan Terbaik</h3><p>Kepuasan pelanggan menjadi prioritas kami.</p></div>
+    </div>
+</section>
+
+<!-- KATEGORI -->
+<section class="section" id="kategori">
+    <div class="container">
+        <div class="section-heading"><h2>Kategori Laptop</h2><p>Pilih laptop sesuai kebutuhanmu.</p></div>
+        <div class="category-grid" id="categoryGrid"></div>
+    </div>
+</section>
+
+<!-- PRODUK -->
+<section class="section" id="produk">
+    <div class="container">
+        <div class="section-heading"><h2>Katalog Laptop</h2><p>Temukan laptop pilihan dari TRSTORE18.</p></div>
+        <div class="product-grid" id="productGrid"></div>
+    </div>
+</section>
+
+<!-- TENTANG KAMI -->
+<section class="section" id="tentang">
+    <div class="container">
+        <div class="section-heading"><h2>Tentang TRSTORE18</h2><p data-s="store_description"></p></div>
+    </div>
+</section>
+
+<!-- STORE LOCATION -->
+<section class="location-section" id="lokasi">
+    <div class="container">
+        <div class="section-heading">
+            <h2>Kunjungi Store Kami</h2>
+            <p>Temukan lokasi TRSTORE18 dan konsultasikan kebutuhan laptopmu bersama kami.</p>
+        </div>
+        <div class="location-wrapper">
+            <div class="location-info">
+                <h2>TRSTORE18</h2>
+                <div class="location-item"><strong>Alamat Store</strong><p data-s="store_address"></p></div>
+                <div class="location-item"><strong>WhatsApp</strong><p data-s="store_whatsapp"></p></div>
+                <div class="location-item"><strong>Email</strong><p data-s="store_email"></p></div>
+                <a href="https://maps.app.goo.gl/fTMiC5s35D81PmLd9" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Buka Google Maps</a>
+            </div>
+            <div class="location-map">
+                <iframe src="https://maps.google.com/maps?q=TRSTORE18%20Cikarang%20Barat&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="kontak">
+    <div class="container">
+        <h2 data-s="store_name"></h2>
+        <p data-s="store_slogan"></p>
+        <br>
+        <p>Pemilik: <span data-s="store_owner"></span></p>
+        <p>WhatsApp: <span data-s="store_whatsapp"></span></p>
+        <p>Email: <span data-s="store_email"></span></p>
+        <p>Alamat: <span data-s="store_address"></span></p>
+        <br>
+        <a href="#" id="mapsLink" target="_blank" rel="noopener noreferrer">Lihat Lokasi Toko</a>
+        <div class="footer-bottom">&copy; <span id="year"></span> <span data-s="store_name"></span>. All Rights Reserved.</div>
+    </div>
+</footer>
+<script>window.ROOT='';</script>
+<script src="assets/js/app.js"></script>
+<script>
+(async () => {
+await TR.ready;
+const { e, rupiah, DB, Auth, COND } = TR;
+const S = DB.data.settings;
+document.title = (S.store_name || 'TRSTORE18') + ' - Premium Laptop Store';
+document.querySelectorAll('[data-s]').forEach(el => el.textContent = S[el.dataset.s] || '');
+document.getElementById('waLink').href = 'https://wa.me/' + TR.waNumber(S.store_whatsapp);
+document.getElementById('mapsLink').href = S.store_maps || '#';
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Navbar
+const u = Auth.user();
+let nav = '';
+if (u) {
+  nav += `<span class="nav-greeting">Halo, ${e(u.user_name || 'Pelanggan')}</span>`;
+  if (u.user_role === 'customer') {
+    const c = TR.cartCount(u.user_id);
+    nav += `<a href="cart.html" class="cart-button">
+      <span class="cart-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></span>
+      <span>Keranjang</span>${c > 0 ? `<span class="cart-badge">${c}</span>` : ''}</a>
+      <a href="customer/my-orders.html" class="btn btn-outline">My Orders</a>`;
+  } else if (u.user_role === 'admin') {
+    nav += `<a href="admin/index.html" class="btn btn-outline">Dashboard</a>`;
+  }
+  nav += `<a href="auth/logout.html" class="btn btn-primary">Logout</a>`;
+} else {
+  nav = `<a href="auth/login.html" class="btn btn-outline">Login</a><a href="auth/register.html" class="btn btn-primary">Register</a>`;
+}
+document.getElementById('navActions').innerHTML = nav;
+
+// Kategori
+const cats = DB.t('categories').filter(c => c.status === 'active').sort((a, b) => a.name.localeCompare(b.name));
+document.getElementById('categoryGrid').innerHTML = cats.map(c =>
+  `<a href="#produk" class="category-card"><h3>${e(c.name)}</h3><p>${e(c.description || '')}</p></a>`).join('');
+
+// Produk
+const prods = DB.t('products').filter(p => p.status === 'active')
+  .sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id).slice(0, 6);
+document.getElementById('productGrid').innerHTML = prods.length ? prods.map(p => {
+  const img = TR.productImage(p);
+  return `<div class="product-card">
+    <div class="product-image">${img ? `<img src="${e(TR.productImgUrl(img))}" alt="${e(p.name)}" loading="lazy">` : '<span>Foto produk belum tersedia</span>'}</div>
+    <div class="product-info">
+      <h3>${e(p.name)}</h3>
+      <p>${e(p.brand || '')}</p>
+      <span class="product-condition">${e(COND[p.condition_type] || TR.ucfirst(p.condition_type))}</span>
+      <div class="product-price">${rupiah(p.price)}</div>
+      <p class="product-stock">${p.stock > 0 ? 'Stok tersedia: ' + p.stock : '<span style="color:#dc2626">Stok habis</span>'}</p>
+      <div class="product-actions"><a href="product-detail.html?id=${p.id}" class="btn btn-primary">Lihat Detail</a></div>
+    </div></div>`;
+}).join('') : '<p>Belum ada produk tersedia.</p>';
+})();
+</script>
+</body>
+</html>

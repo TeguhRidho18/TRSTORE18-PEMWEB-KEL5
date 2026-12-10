@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders - TRSTORE18</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+        .orders-section {
+            padding: 60px 0;
+            min-height: 70vh;
+            background: #F9FAFB;
+        }
+
+        .orders-card {
+            background: white;
+            border: 1px solid #EAECF0;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .orders-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .order-number {
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .order-detail {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .order-detail small {
+            color: #667085;
+            display: block;
+        }
+
+        .order-status,
+        .payment-status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .order-status {
+            background: #DBEAFE;
+            color: #1D4ED8;
+        }
+
+        .payment-status {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .payment-status.success {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .payment-status.failed {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .order-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-invoice {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            border-radius: 8px;
+            background: #101828;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .btn-invoice:hover {
+            background: #2563EB;
+        }
+
+        .empty-orders {
+            text-align: center;
+            padding: 70px 20px;
+            background: white;
+            border-radius: 16px;
+        }
+
+        @media(max-width:600px) {
+            .order-detail {
+                grid-template-columns: 1fr;
+            }
+
+            .orders-card {
+                padding: 18px;
+            }
+
+            .order-actions a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="container navbar-content">
+        <a href="../index.html" class="logo">TRSTORE<span>18</span></a>
+        <a href="../index.html" class="btn btn-outline">Kembali ke Home</a>
+    </div>
+</nav>
+<section class="orders-section">
+    <div class="container">
+        <div class="section-heading"><h2>My Orders</h2><p>Halo, <span id="uname"></span>. Berikut riwayat pesananmu.</p></div>
+        <div id="orders"></div>
+    </div>
+</section>
+<script>window.ROOT='../';</script>
+<script src="../assets/js/app.js"></script>
+<script>
+TR.ready.then(() => {
+const { e, rupiah, DB, Auth } = TR;
+const u = Auth.require('customer');
+document.getElementById('uname').textContent = u.user_name || 'Pelanggan';
+const orders = DB.t('orders').filter(o => o.user_id === u.user_id).sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id);
+document.getElementById('orders').innerHTML = orders.length ? orders.map(o => {
+  const lp = TR.latestPayment(o.id), ps = (lp && lp.payment_status) || o.payment_status;
+  const cls = ps === 'success' || ps === 'paid' ? 'success' : (ps === 'failed' ? 'failed' : '');
+  const canPay = o.payment_status !== 'paid' && ps !== 'success' && ps !== 'refunded';
+  return `<div class="orders-card">
+    <div class="orders-header"><div><small>Nomor Pesanan</small><div class="order-number">${e(o.order_number)}</div></div>
+      <span class="order-status">${e(TR.ucfirst(o.order_status))}</span></div>
+    <div class="order-detail">
+      <div><small>Tanggal Pesanan</small><strong>${TR.fmt(o.created_at, 'd/m/Y H:i')}</strong></div>
+      <div><small>Total Pembayaran</small><strong>${rupiah(o.total_amount)}</strong></div>
+      <div><small>Status Pembayaran</small><strong><span class="payment-status ${cls}">${e(TR.ucfirst(ps))}</span></strong></div>
+    </div>
+    <div class="order-actions">
+      <a href="order-detail.html?id=${o.id}" class="btn btn-primary">Lihat Detail</a>
+      <a href="order-detail.html?id=${o.id}&print=1" class="btn-invoice" target="_blank" rel="noopener">Cetak Invoice</a>
+      ${canPay ? `<a href="payment.html?id=${o.id}" class="btn btn-outline">Upload Bukti Pembayaran</a>` : ''}
+    </div></div>`;
+}).join('') : `<div class="empty-orders"><h2>Belum Ada Pesanan</h2><p>Kamu belum melakukan pembelian di TRSTORE18.</p><br>
+  <a href="../index.html#produk" class="btn btn-primary">Mulai Belanja</a></div>`;
+});
+</script>
+</body>
+</html>

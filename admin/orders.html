@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manajemen Pesanan - TRSTORE18</title>
+<style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            color: #101828;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .panel {
+            background: white;
+            padding: 24px;
+            border-radius: 13px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.05);
+            margin-bottom: 22px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .btn:hover {
+            opacity: .88;
+        }
+
+        .btn-secondary {
+            background: #475467;
+        }
+
+        .btn-success {
+            background: #15803d;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+        }
+
+        .btn-block {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .success, .error, .notice {
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .notice {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .filter {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+            font-family: inherit;
+        }
+
+        .filter select {
+            max-width: 230px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #f9fafb;
+            white-space: nowrap;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .order-number {
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: #e5e7eb;
+            color: #344054;
+        }
+
+        .badge.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge.warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge.danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            padding: 11px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-item small {
+            display: block;
+            color: #667085;
+            margin-bottom: 5px;
+        }
+
+        .total {
+            font-size: 25px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .proof-preview {
+            width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 9px;
+            margin-top: 12px;
+        }
+
+        .pdf-preview {
+            width: 100%;
+            height: 550px;
+            border: 1px solid #e5e7eb;
+            border-radius: 9px;
+            margin-top: 12px;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .action-box {
+            border: 1px solid #e5e7eb;
+            padding: 18px;
+            border-radius: 10px;
+        }
+
+        .action-box textarea {
+            min-height: 120px;
+            margin: 12px 0;
+            resize: vertical;
+        }
+
+        .item-name {
+            font-weight: bold;
+        }
+
+        /* GOOGLE MAPS CUSTOMER */
+
+        .maps-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 12px;
+        }
+
+        .maps-box p {
+            font-size: 13px;
+            color: #475467;
+            margin: 0 0 12px;
+        }
+
+        .maps-button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .maps-button:hover {
+            background: #1d4ed8;
+        }
+
+        /* TEMPLATE ALASAN PENOLAKAN */
+
+        .template-container {
+            margin-top: 15px;
+            margin-bottom: 12px;
+        }
+
+        .template-container p {
+            font-size: 13px;
+            color: #667085;
+            margin-bottom: 10px;
+        }
+
+        .template-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .template-button {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            border-radius: 7px;
+            padding: 9px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            text-align: left;
+            transition: .2s;
+        }
+
+        .template-button:hover {
+            background: #dbeafe;
+            border-color: #2563eb;
+        }
+
+        .template-button.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .template-hint {
+            display: block;
+            color: #667085;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        @media(max-width: 750px) {
+            body {
+                padding: 12px;
+            }
+
+            .detail-grid,
+            .action-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                min-width: 1050px;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .panel {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header no-print">
+        <div><h1>Manajemen Pesanan</h1><p>Kelola transaksi dan verifikasi pembayaran TRSTORE18.</p></div>
+        <a href="index.html" class="btn btn-secondary">Kembali ke Dashboard</a>
+    </div>
+    <div id="msg"></div>
+    <div id="detail"></div>
+    <div class="panel no-print">
+        <h2>Daftar Pesanan</h2>
+        <form id="filterForm" class="filter">
+            <select name="status" id="statusSel"><option value="">Semua Pesanan</option></select>
+            <button type="submit" class="btn">Filter</button>
+            <a href="orders.html" class="btn btn-secondary">Reset</a>
+        </form>
+        <br>
+        <div class="table-wrapper"><table>
+            <thead><tr><th>No.</th><th>Invoice</th><th>Pelanggan</th><th>Total</th><th>Pembayaran</th><th>Status Pesanan</th><th>Status Verifikasi</th><th>Aksi</th></tr></thead>
+            <tbody id="rows"></tbody></table></div>
+    </div>
+</div>
+<script>window.ROOT='../';</script>
+<script src="../assets/js/app.js"></script>
+<script>
+TR.ready.then(() => {
+const admin = TR.Auth.require('admin');
+const { e, rupiah, DB } = TR;
+const STATUSES = ['pending', 'processing', 'shipped', 'completed', 'cancelled'];
+const TEMPLATES = [
+ ['Bukti tidak jelas', 'Bukti transfer tidak jelas atau buram. Mohon unggah ulang bukti pembayaran dengan gambar yang lebih jelas dan dapat dibaca.'],
+ ['Nominal tidak sesuai', 'Nominal transfer tidak sesuai dengan total tagihan pesanan. Mohon periksa kembali nominal pembayaran dan lakukan konfirmasi kepada admin.'],
+ ['Bukti tidak valid', 'Bukti pembayaran tidak valid atau tidak dapat diverifikasi. Mohon unggah bukti transaksi resmi dari aplikasi atau rekening yang digunakan.'],
+ ['Pembayaran belum masuk', 'Pembayaran belum kami terima pada rekening tujuan. Mohon periksa kembali status transaksi Anda sebelum mengirimkan bukti pembayaran.'],
+ ['Bukti salah pesanan', 'Bukti transfer yang dikirim tidak sesuai dengan nomor pesanan ini. Mohon unggah bukti pembayaran yang benar.'],
+ ['Tanggal transaksi tidak terlihat', 'Tanggal atau waktu transaksi pada bukti pembayaran tidak terlihat. Mohon unggah ulang bukti transfer yang menampilkan informasi transaksi secara lengkap.'],
+ ['File bukti rusak', 'File bukti pembayaran tidak dapat dibuka atau mengalami kerusakan. Mohon unggah ulang file dalam format JPG, JPEG, PNG, atau PDF.']];
+const LABEL = { pending: 'Menunggu', processing: 'Diproses', shipped: 'Dikirim', completed: 'Selesai', cancelled: 'Dibatalkan', paid: 'Lunas', success: 'Berhasil', failed: 'Ditolak', refunded: 'Dikembalikan' };
+const label = s => LABEL[s] || TR.ucfirst(s);
+const RESULT = { approved: ['s', 'Pembayaran berhasil disetujui.'], rejected: ['s', 'Pembayaran ditolak. Pesan sudah disimpan untuk customer.'], order_updated: ['s', 'Status pesanan berhasil diperbarui.'],
+  invalid_status: ['e', 'Status pesanan tidak valid.'], note_required: ['e', 'Pesan penolakan wajib diisi.'], note_too_long: ['e', 'Pesan penolakan maksimal 2.000 karakter.'],
+  approve_error: ['e', 'Gagal menyetujui pembayaran. Periksa data pembayaran.'], reject_error: ['e', 'Gagal menolak pembayaran. Periksa data pembayaran.'] };
+const back = (id, r) => { location.href = 'orders.html?view=' + id + '&result=' + encodeURIComponent(r); };
+
+const viewId = parseInt(TR.qs('view'), 10) || 0;
+let filter = TR.qs('status') || ''; if (!STATUSES.includes(filter)) filter = '';
+let success = '', error = '';
+const r = RESULT[TR.qs('result')]; if (r) { if (r[0] === 's') success = r[1]; else error = r[1]; }
+
+/* aksi */
+function approve(id) {
+  try { const p = TR.latestPayment(id), o = DB.find('orders', id);
+    if (!o) throw 0; if (!p || !p.proof_image || p.payment_status !== 'pending') throw 0;
+    Object.assign(p, { payment_status: 'success', paid_at: TR.nowStr(), admin_note: null, verified_by: admin.user_id, verified_at: TR.nowStr() });
+    o.payment_status = 'paid'; DB.save(); back(id, 'approved'); } catch (_) { back(id, 'approve_error'); }
+}
+function reject(id, note) {
+  note = note.trim(); if (!note) return back(id, 'note_required'); if (note.length > 2000) return back(id, 'note_too_long');
+  try { const p = TR.latestPayment(id), o = DB.find('orders', id);
+    if (!o || !p || !p.proof_image || p.payment_status !== 'pending') throw 0;
+    Object.assign(p, { payment_status: 'failed', admin_note: note, verified_by: admin.user_id, verified_at: TR.nowStr() });
+    o.payment_status = 'failed'; DB.save(); back(id, 'rejected'); } catch (_) { back(id, 'reject_error'); }
+}
+
+/* detail */
+const o = viewId ? DB.find('orders', viewId) : null;
+if (viewId && !o) error = 'Pesanan tidak ditemukan.';
+if (o) {
+  const pay = TR.latestPayment(o.id), items = DB.t('order_items').filter(i => i.order_id === o.id);
+  const ver = pay && pay.verified_by ? DB.find('users', pay.verified_by) : null;
+  const maps = (o.customer_maps || '').trim(), mapsOk = TR.validUrl(maps);
+  const proof = pay && pay.proof_image || '', ext = proof.split('.').pop().toLowerCase();
+  const proofUrl = proof && ['jpg', 'jpeg', 'png', 'pdf'].includes(ext) ? TR.Files.url(proof) : '';
+  let payHtml;
+  if (pay) {
+    const st = pay.payment_status;
+    let actions = '';
+    if (st === 'pending' && proof) actions = `<div class="action-grid no-print" style="margin-top:25px;">
+      <div class="action-box"><h3>Setujui Pembayaran</h3><p>Jika bukti transfer valid dan nominal sesuai, setujui pembayaran customer.</p>
+        <form id="approveForm"><button type="submit" class="btn btn-success btn-block">Setujui Pembayaran</button></form></div>
+      <div class="action-box"><h3>Tolak Pembayaran</h3><p>Pilih template alasan di bawah atau tulis alasan sendiri. Pesan ini akan disimpan agar customer dapat membacanya.</p>
+        <form id="rejectForm"><div class="template-container"><p><strong>Pilih alasan penolakan:</strong></p>
+          <div class="template-list">${TEMPLATES.map(t => `<button type="button" class="template-button" data-template="${e(t[1])}">${e(t[0])}</button>`).join('')}</div>
+          <small class="template-hint">Klik salah satu alasan untuk otomatis memasukkannya ke kolom pesan. Kamu masih bisa mengedit pesannya.</small></div>
+          <textarea id="admin-note" maxlength="2000" required placeholder="Pilih template alasan di atas atau tulis pesan penolakan sendiri."></textarea>
+          <button type="submit" class="btn btn-danger btn-block">Tolak dan Kirim Pesan</button></form></div></div>`;
+    else if (st === 'success') actions = '<div class="success" style="margin-top:20px;">Pembayaran sudah dikonfirmasi. Customer dapat melanjutkan ke proses pesanan.</div>';
+    else if (st === 'failed') actions = '<div class="notice" style="margin-top:20px;">Pembayaran ditolak. Customer perlu membaca pesan admin dan mengunggah ulang bukti pembayaran.</div>';
+    payHtml = `<div class="detail-grid"><div>
+      <div class="info-item"><small>Status pembayaran</small>${st === 'success' ? '<span class="badge success">Berhasil / Lunas</span>' : st === 'failed' ? '<span class="badge danger">Ditolak</span>' : '<span class="badge warning">Menunggu Verifikasi</span>'}</div>
+      <div class="info-item"><small>Nominal pembayaran</small><strong>${rupiah(pay.amount)}</strong></div>
+      <div class="info-item"><small>Referensi pembayaran</small>${e(pay.payment_reference || '-')}</div>
+      <div class="info-item"><small>Waktu upload bukti</small>${pay.submitted_at ? TR.fmt(pay.submitted_at, 'd-m-Y H:i') : '-'}</div>
+      <div class="info-item"><small>Waktu verifikasi</small>${pay.verified_at ? TR.fmt(pay.verified_at, 'd-m-Y H:i') : '-'}</div>
+      <div class="info-item"><small>Diverifikasi oleh</small>${e(ver ? ver.name : '-')}</div></div>
+      <div><h3>File Bukti Pembayaran</h3>${proofUrl ? (ext === 'pdf' ? `<iframe src="${e(proofUrl)}" class="pdf-preview" title="Bukti pembayaran PDF"></iframe>`
+        : `<a href="${e(proofUrl)}" target="_blank" rel="noopener"><img src="${e(proofUrl)}" class="proof-preview" alt="Bukti pembayaran customer"></a>`) +
+        `<a href="${e(proofUrl)}" target="_blank" rel="noopener" class="btn btn-secondary">Buka File Bukti</a>`
+        : '<div class="notice">Customer belum mengunggah bukti pembayaran atau file tidak ditemukan.</div>'}</div></div>
+      ${pay.admin_note ? `<div class="error" style="margin-top:20px;"><strong>Pesan penolakan sebelumnya:</strong><p>${TR.nl2br(pay.admin_note)}</p></div>` : ''}${actions}`;
+  } else payHtml = '<div class="notice">Belum ada data pembayaran untuk pesanan ini.</div>';
+  document.getElementById('detail').innerHTML = `
+  <div class="panel"><div class="header"><div><h2>Detail Invoice</h2><span class="order-number">${e(o.order_number)}</span></div>
+    <div class="no-print"><button onclick="window.print()" class="btn btn-secondary">Cetak Invoice</button> <a href="orders.html" class="btn btn-secondary">Tutup Detail</a></div></div>
+    <div class="detail-grid"><div><h3>Informasi Pelanggan</h3>
+      <div class="info-item"><small>Nama pelanggan</small><strong>${e(o.customer_name)}</strong></div>
+      <div class="info-item"><small>Email</small>${e(o.customer_email || '-')}</div>
+      <div class="info-item"><small>Nomor telepon</small>${e(o.customer_phone || '-')}</div>
+      <div class="info-item"><small>Alamat pengiriman</small>${TR.nl2br(o.shipping_address || '-')}</div>
+      <div class="info-item"><small>Lokasi rumah customer (Google Maps)</small>${mapsOk ? `<div class="maps-box"><p>Customer telah memberikan link titik lokasi rumah. Klik tombol berikut untuk melihat lokasinya.</p>
+        <a href="${e(maps)}" target="_blank" rel="noopener noreferrer" class="maps-button">Buka Lokasi Customer di Google Maps</a></div>` : '<span style="color:#dc2626;">Customer belum memberikan link Google Maps.</span>'}</div></div>
+      <div><h3>Informasi Transaksi</h3>
+      <div class="info-item"><small>Nomor invoice</small><strong>${e(o.order_number)}</strong></div>
+      <div class="info-item"><small>Tanggal pesanan</small>${TR.fmt(o.created_at, 'd-m-Y H:i')}</div>
+      <div class="info-item"><small>Metode pembayaran</small>${e(o.payment_method || '-')}</div>
+      <div class="info-item"><small>Catatan pelanggan</small>${TR.nl2br(o.notes || '-')}</div></div></div>
+    <h3>Rincian Produk</h3>
+    <div class="table-wrapper"><table><thead><tr><th>Nama Produk</th><th>Harga</th><th>Jumlah</th><th>Subtotal</th></tr></thead>
+      <tbody>${items.map(i => `<tr><td class="item-name">${e(i.product_name)}</td><td>${rupiah(i.product_price)}</td><td>${i.quantity}</td><td>${rupiah(i.subtotal)}</td></tr>`).join('')}</tbody></table></div>
+    <div style="max-width:400px;margin-left:auto;margin-top:20px;">
+      <div class="info-item"><small>Subtotal</small>${rupiah(o.subtotal)}</div>
+      <div class="info-item"><small>Ongkos kirim</small>${rupiah(o.shipping_cost)}</div>
+      <div class="info-item"><small>Total tagihan</small><div class="total">${rupiah(o.total_amount)}</div></div></div></div>
+  <div class="panel"><h2>Verifikasi Bukti Pembayaran</h2>${payHtml}</div>
+  <div class="panel no-print"><h2>Status Proses Pesanan</h2>
+    <p>Status pengiriman dan proses pesanan dapat diperbarui secara terpisah dari verifikasi pembayaran.</p>
+    <form id="statusForm"><select name="order_status">${STATUSES.map(s => `<option value="${s}" ${o.order_status === s ? 'selected' : ''}>${e(label(s))}</option>`).join('')}</select>
+    <br><br><button type="submit" class="btn">Simpan Status Pesanan</button></form></div>`;
+  const af = document.getElementById('approveForm');
+  if (af) af.addEventListener('submit', ev => { ev.preventDefault(); if (confirm('Yakin menyetujui pembayaran ini?')) approve(o.id); });
+  const rf = document.getElementById('rejectForm');
+  if (rf) {
+    const note = document.getElementById('admin-note'), btns = rf.querySelectorAll('.template-button');
+    btns.forEach(b => b.addEventListener('click', () => { note.value = b.dataset.template; btns.forEach(x => x.classList.remove('active')); b.classList.add('active'); note.focus(); }));
+    rf.addEventListener('submit', ev => { ev.preventDefault(); if (confirm('Yakin menolak pembayaran ini?')) reject(o.id, note.value); });
+  }
+  document.getElementById('statusForm').addEventListener('submit', ev => { ev.preventDefault(); const s = ev.target.order_status.value;
+    if (!STATUSES.includes(s)) return back(o.id, 'invalid_status'); o.order_status = s; DB.save(); back(o.id, 'order_updated'); });
+}
+document.getElementById('msg').innerHTML = (success ? `<div class="success">${e(success)}</div>` : '') + (error ? `<div class="error">${e(error)}</div>` : '');
+
+/* daftar */
+const sel = document.getElementById('statusSel');
+sel.innerHTML += STATUSES.map(s => `<option value="${s}" ${filter === s ? 'selected' : ''}>${e(label(s))}</option>`).join('');
+document.getElementById('filterForm').addEventListener('submit', ev => { ev.preventDefault(); location.href = 'orders.html' + (sel.value ? '?status=' + sel.value : ''); });
+const orders = DB.t('orders').filter(x => !filter || x.order_status === filter).sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id);
+document.getElementById('rows').innerHTML = orders.length ? orders.map((x, i) => { const p = TR.latestPayment(x.id), ps = p && p.payment_status;
+  const badge = ps === 'success' ? '<span class="badge success">Lunas</span>' : ps === 'failed' ? '<span class="badge danger">Ditolak</span>' : (p && p.proof_image) ? '<span class="badge warning">Perlu Verifikasi</span>' : '<span class="badge">Belum Upload</span>';
+  return `<tr><td>${i + 1}</td><td class="order-number">${e(x.order_number)}<br><small style="color:#667085;">${TR.fmt(x.created_at, 'd-m-Y H:i')}</small></td>
+  <td><strong>${e(x.customer_name)}</strong><br><small>${e(x.customer_email || '-')}</small><br><small>${e(x.customer_phone || '-')}</small></td>
+  <td><strong>${rupiah(x.total_amount)}</strong></td><td>${e(x.payment_method || '-')}</td><td>${e(label(x.order_status))}</td><td>${badge}</td>
+  <td><a href="orders.html?view=${x.id}" class="btn">Detail &amp; Verifikasi</a></td></tr>`; }).join('')
+  : '<tr><td colspan="8" style="text-align:center;">Belum ada pesanan.</td></tr>';
+});
+</script>
+</body>
+</html>

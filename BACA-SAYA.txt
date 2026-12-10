@@ -1,0 +1,20 @@
+TRSTORE18 - versi HTML, CSS, JavaScript
+=======================================
+Cara pakai: ekstrak, lalu buka index.html di browser (Chrome/Edge/Firefox). Tidak perlu XAMPP/PHP/MySQL.
+
+Akun bawaan
+  Admin     : admin@trstore18.com    / admin12345
+  Pelanggan : customer@trstore18.com / customer123
+
+Struktur
+  index.html, product-detail.html, cart.html, checkout.html
+  auth/      login, register, logout
+  customer/  my-orders, order-detail (invoice), payment (upload bukti)
+  admin/     index, products, categories, orders, reports, settings
+  assets/css/style.css   (tampilan asli, tidak diubah)
+  assets/js/app.js       (pengganti PHP + MySQL: data disimpan di browser)
+
+Catatan
+  - Data (produk, pesanan, user, pengaturan) disimpan di localStorage browser, file upload di IndexedDB.
+  - Data hanya ada di browser yang dipakai. Untuk mengosongkan data: buka Console (F12) lalu ketik TR.reset()
+  - Foto produk dan bukti bayar lama ada di folder uploads/.

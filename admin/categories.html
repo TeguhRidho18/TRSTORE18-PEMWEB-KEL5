@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manajemen Kategori - TRSTORE18</title>
+<style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            color: #101828;
+        }
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.05);
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+        }
+        button, .btn {
+            display: inline-block;
+            border: 0;
+            padding: 10px 16px;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .btn-secondary { background: #475467; }
+        .btn-danger { background: #dc2626; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+        th { background: #f9fafb; }
+        .success {
+            padding: 12px;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+        .error {
+            padding: 12px;
+            background: #fee2e2;
+            color: #991b1b;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+        .actions { display: flex; gap: 7px; flex-wrap: wrap; }
+        @media(max-width: 700px) {
+            .table-wrapper { overflow-x: auto; }
+            table { min-width: 650px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div><h1>Manajemen Kategori</h1><p>Kelola kategori produk TRSTORE18.</p></div>
+        <a href="index.html" class="btn btn-secondary">Kembali ke Dashboard</a>
+    </div>
+    <div id="msg"></div>
+    <div class="panel">
+        <h2 id="formTitle"></h2>
+        <form id="catForm">
+            <label>Nama Kategori</label>
+            <input type="text" name="name" required placeholder="Contoh: Laptop Gaming">
+            <label>Deskripsi</label>
+            <textarea name="description" rows="3" placeholder="Deskripsi kategori..."></textarea>
+            <label>Status</label>
+            <select name="status"><option value="active">Aktif</option><option value="inactive">Tidak Aktif</option></select>
+            <button type="submit" id="submitBtn"></button>
+            <a href="categories.html" class="btn btn-secondary" id="cancelBtn" style="display:none">Batal</a>
+        </form>
+    </div>
+    <div class="panel">
+        <h2>Daftar Kategori</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>No.</th><th>Nama Kategori</th><th>Slug</th><th>Jumlah Produk</th><th>Status</th><th>Aksi</th></tr></thead>
+                <tbody id="rows"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script>window.ROOT='../';</script>
+<script src="../assets/js/app.js"></script>
+<script>
+TR.ready.then(() => {
+TR.Auth.require('admin');
+const { e, DB } = TR;
+let message = '', error = '';
+const editId = parseInt(TR.qs('edit'), 10) || 0;
+const f = document.getElementById('catForm');
+function fill() {
+  const c = editId ? DB.find('categories', editId) : null;
+  document.getElementById('formTitle').textContent = c ? 'Edit Kategori' : 'Tambah Kategori Baru';
+  document.getElementById('submitBtn').textContent = c ? 'Simpan Perubahan' : 'Tambah Kategori';
+  document.getElementById('cancelBtn').style.display = c ? '' : 'none';
+  if (c) { f.name.value = c.name; f.description.value = c.description || ''; f.status.value = c.status; }
+  f.dataset.id = c ? c.id : 0;
+}
+function render() {
+  document.getElementById('msg').innerHTML = (message ? `<div class="success">${e(message)}</div>` : '') + (error ? `<div class="error">${e(error)}</div>` : '');
+  const cats = DB.t('categories').slice().sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id - a.id);
+  document.getElementById('rows').innerHTML = cats.length ? cats.map((c, i) => `<tr><td>${i + 1}</td><td>${e(c.name)}</td><td>${e(c.slug)}</td>
+    <td>${DB.t('products').filter(p => p.category_id === c.id).length}</td><td>${c.status === 'active' ? 'Aktif' : 'Tidak Aktif'}</td>
+    <td><div class="actions"><a class="btn" href="categories.html?edit=${c.id}">Edit</a>
+    <form class="del" data-id="${c.id}"><button type="submit" class="btn-danger">Hapus</button></form></div></td></tr>`).join('')
+    : '<tr><td colspan="6">Belum ada kategori.</td></tr>';
+  document.querySelectorAll('form.del').forEach(d => d.addEventListener('submit', ev => {
+    ev.preventDefault(); if (!confirm('Yakin ingin menghapus kategori ini?')) return;
+    message = error = ''; const id = +d.dataset.id;
+    if (DB.t('products').some(p => p.category_id === id)) error = 'Kategori tidak bisa dihapus karena masih digunakan produk.';
+    else { DB.remove('categories', c => c.id === id); message = 'Kategori berhasil dihapus.'; }
+    render();
+  }));
+}
+f.addEventListener('submit', ev => {
+  ev.preventDefault(); message = error = '';
+  const id = +f.dataset.id, name = f.name.value.trim(), description = f.description.value.trim(), status = f.status.value;
+  if (!name) error = 'Nama kategori wajib diisi.';
+  else if (!['active', 'inactive'].includes(status)) error = 'Status kategori tidak valid.';
+  else {
+    let slug = TR.slugify(name);
+    if (DB.t('categories').some(c => c.slug === slug && c.id !== id)) slug += '-' + Math.floor(Date.now() / 1000);
+    if (id > 0) { Object.assign(DB.find('categories', id), { name, slug, description, status }); DB.save(); message = 'Kategori berhasil diperbarui.'; }
+    else { DB.insert('categories', { name, slug, description, status }); message = 'Kategori berhasil ditambahkan.'; f.reset(); }
+  }
+  render();
+});
+fill(); render();
+});
+</script>
+</body>
+</html>

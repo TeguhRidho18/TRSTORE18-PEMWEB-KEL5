@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pembayaran Pesanan - TRSTORE18</title>
+<style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            color: #101828;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: min(900px, 92%);
+            margin: 40px auto;
+        }
+
+        .top-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 25px rgba(16, 24, 40, .06);
+        }
+
+        h1 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .muted {
+            color: #667085;
+            font-size: 14px;
+        }
+
+        .order-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 22px;
+        }
+
+        .info-item span {
+            display: block;
+            color: #667085;
+            font-size: 13px;
+        }
+
+        .info-item strong {
+            display: block;
+            margin-top: 4px;
+        }
+
+        .total {
+            color: #2563eb;
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status.failed {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .notice {
+            padding: 14px 16px;
+            border-radius: 10px;
+            margin: 18px 0;
+            font-size: 14px;
+        }
+
+        .notice.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .notice.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .notice.warning {
+            background: #fff7ed;
+            color: #9a3412;
+        }
+
+        .admin-note {
+            background: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 18px;
+        }
+
+        .admin-note strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin: 18px 0 8px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 14px;
+            border: 1px dashed #98a2b3;
+            border-radius: 10px;
+            background: #f9fafb;
+        }
+
+        .hint {
+            color: #667085;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            border: none;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: #fff;
+            padding: 13px 22px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            text-decoration: none;
+            margin-top: 18px;
+        }
+
+        .btn:hover {
+            opacity: .9;
+        }
+
+        .btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .proof-preview {
+            margin-top: 15px;
+        }
+
+        .proof-preview img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .proof-preview iframe {
+            width: 100%;
+            height: 500px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px auto;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .order-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="content"></div>
+<script>window.ROOT='../';</script>
+<script src="../assets/js/app.js"></script>
+<script>
+TR.ready.then(() => {
+const { e, rupiah, DB, Auth } = TR;
+const u = Auth.require('customer');
+const id = parseInt(TR.qs('id'), 10);
+const root = document.getElementById('content');
+if (!id) { root.textContent = 'Nomor pesanan tidak valid.'; return; }
+const order = DB.t('orders').find(x => x.id === id && x.user_id === u.user_id);
+if (!order) { root.textContent = 'Pesanan tidak ditemukan atau bukan milik akun Anda.'; return; }
+const ALLOWED = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', pdf: 'application/pdf' };
+let errors = [], okMsg = TR.qs('uploaded') ? 'Bukti pembayaran berhasil dikirim. Silakan tunggu pemeriksaan admin.' : '';
+
+function render() {
+  const pay = TR.latestPayment(order.id);
+  const ps = (pay && pay.payment_status) || 'pending';
+  const proofUrl = pay && pay.proof_image ? TR.Files.url(pay.proof_image) : '';
+  const ext = pay && pay.proof_image ? pay.proof_image.split('.').pop().toLowerCase() : '';
+  const label = ps === 'success' ? '<span class="status success">Pembayaran Berhasil</span>' : ps === 'failed' ? '<span class="status failed">Bukti Ditolak</span>' : '<span class="status">Menunggu Pemeriksaan</span>';
+  let action = '';
+  if (ps === 'success' || order.payment_status === 'paid') action = '<div class="notice success">Pembayaran telah disetujui oleh admin. Anda tidak perlu mengunggah bukti lagi.</div>';
+  else if (ps === 'refunded') action = '<div class="notice warning">Pembayaran ini berstatus refund. Silakan hubungi admin untuk informasi lebih lanjut.</div>';
+  else action = (ps === 'failed' ? '<div class="notice warning">Bukti pembayaran sebelumnya ditolak. Silakan baca catatan admin dan unggah ulang bukti pembayaran yang benar.</div>'
+      : proofUrl ? '<div class="notice warning">Bukti pembayaran sudah dikirim dan sedang menunggu pemeriksaan admin.</div>' : '') +
+    `<form id="proofForm"><label for="proof">${proofUrl ? 'Unggah Ulang Bukti Pembayaran' : 'Pilih Bukti Pembayaran'}</label>
+      <input type="file" id="proof" name="proof" accept=".jpg,.jpeg,.png,.pdf" required>
+      <p class="hint">Format yang diterima: JPG, JPEG, PNG, dan PDF. Maksimal 5 MB.</p>
+      <button type="submit" class="btn">Kirim Bukti Pembayaran</button></form>`;
+  root.innerHTML = `
+  <a class="top-link" href="order-detail.html?id=${order.id}">&larr; Kembali ke Detail Pesanan</a>
+  <div class="card">
+    <h1>Pembayaran Pesanan</h1>
+    <p class="muted">Kirim bukti pembayaran agar pesanan dapat diperiksa oleh admin.</p>
+    <div class="order-info">
+      <div class="info-item"><span>Nomor Pesanan</span><strong>${e(order.order_number)}</strong></div>
+      <div class="info-item"><span>Metode Pembayaran</span><strong>${e(order.payment_method || '-')}</strong></div>
+      <div class="info-item"><span>Total Pembayaran</span><strong class="total">${rupiah(order.total_amount)}</strong></div>
+      <div class="info-item"><span>Status Pembayaran</span><strong>${label}</strong></div>
+    </div>
+  </div>
+  ${okMsg ? `<div class="notice success">${e(okMsg)}</div>` : ''}
+  ${errors.map(x => `<div class="notice error">${e(x)}</div>`).join('')}
+  ${pay && pay.admin_note ? `<div class="admin-note"><strong>Catatan dari Admin</strong>${TR.nl2br(pay.admin_note)}</div>` : ''}
+  <div class="card">
+    <h2>Bukti Pembayaran</h2>
+    ${proofUrl ? `<div class="proof-preview">${['jpg', 'jpeg', 'png'].includes(ext) ? `<img src="${e(proofUrl)}" alt="Bukti pembayaran">` : ext === 'pdf' ? `<iframe src="${e(proofUrl)}" title="Bukti pembayaran PDF"></iframe>` : ''}</div>`
+      : '<p class="muted">Belum ada bukti pembayaran yang diunggah.</p>'}
+    ${action}
+  </div>`;
+  const f = document.getElementById('proofForm');
+  if (f) f.addEventListener('submit', async ev => {
+    ev.preventDefault(); errors = []; okMsg = '';
+    const file = f.proof.files[0];
+    if (!file) errors.push('Silakan pilih file bukti pembayaran terlebih dahulu.');
+    else {
+      const x = file.name.split('.').pop().toLowerCase();
+      if (!ALLOWED[x]) errors.push('Format file harus JPG, JPEG, PNG, atau PDF.');
+      else if (file.size > 5 * 1024 * 1024) errors.push('Ukuran file maksimal 5 MB.');
+      else if (file.type && file.type !== ALLOWED[x]) errors.push('Isi file tidak sesuai dengan format yang dipilih.');
+      if (!errors.length) {
+        try {
+          if (order.payment_status === 'paid') throw new Error('Pesanan ini sudah dibayar dan disetujui.');
+          const cur = TR.latestPayment(order.id);
+          if (cur && ['success', 'refunded'].includes(cur.payment_status)) throw new Error('Pembayaran ini tidak dapat diunggah ulang.');
+          const key = await TR.Files.put(file, 'payments', x === 'jpeg' ? 'jpeg' : x);
+          const old = cur && cur.proof_image, now = TR.nowStr();
+          if (cur) Object.assign(cur, { proof_image: key, payment_status: 'pending', admin_note: null, submitted_at: now, verified_by: null, verified_at: null, paid_at: null });
+          else DB.insert('payments', { order_id: order.id, payment_reference: null, payment_method: order.payment_method, amount: order.total_amount, payment_status: 'pending', proof_image: key, admin_note: null, submitted_at: now, verified_by: null, verified_at: null, paid_at: null });
+          order.payment_status = 'pending'; DB.save();
+          TR.Files.del(old);
+          okMsg = 'Bukti pembayaran berhasil dikirim. Silakan tunggu pemeriksaan admin.';
+        } catch (ex) { errors.push(ex.message); }
+      }
+    }
+    render();
+  });
+}
+render();
+});
+</script>
+</body>
+</html>

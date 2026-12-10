@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan Keuangan - TRSTORE18 Admin</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #F3F4F6;
+            color: #101828;
+            font-family: Arial, sans-serif;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .admin-sidebar {
+            width: 250px;
+            min-width: 250px;
+            background: #101828;
+            color: white;
+            padding: 25px 16px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-logo {
+            font-size: 25px;
+            font-weight: 900;
+            color: white;
+            text-decoration: none;
+            margin: 0 10px 35px;
+        }
+
+        .sidebar-logo span {
+            color: #3B82F6;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            color: #D0D5DD;
+            padding: 13px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #2563EB;
+            color: white;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 25px;
+        }
+
+        .sidebar-bottom a {
+            display: block;
+            padding: 12px 14px;
+            color: #D0D5DD;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .admin-content {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 7px;
+            font-size: 27px;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: #667085;
+        }
+
+        .finance-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .finance-card {
+            background: white;
+            border: 1px solid #EAECF0;
+            border-radius: 13px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(16, 24, 40, .04);
+        }
+
+        .finance-card small {
+            color: #667085;
+            display: block;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .finance-card h2 {
+            margin: 0;
+            font-size: 21px;
+            overflow-wrap: anywhere;
+        }
+
+        .income-color {
+            color: #16A34A;
+        }
+
+        .expense-color {
+            color: #DC2626;
+        }
+
+        .profit-color {
+            color: #2563EB;
+        }
+
+        .transaction-color {
+            color: #8B5CF6;
+        }
+
+        .content-card {
+            background: white;
+            border: 1px solid #EAECF0;
+            border-radius: 13px;
+            padding: 23px;
+            margin-bottom: 23px;
+            box-shadow: 0 2px 8px rgba(16, 24, 40, .04);
+        }
+
+        .card-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .card-heading h2 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .filter-form {
+            display: flex;
+            gap: 12px;
+            align-items: end;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #344054;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #D0D5DD;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .btn-admin {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border: none;
+            border-radius: 8px;
+            padding: 11px 16px;
+            background: #2563EB;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            transition: .2s;
+            white-space: nowrap;
+        }
+
+        .btn-admin:hover {
+            background: #1D4ED8;
+        }
+
+        .btn-green {
+            background: #15803D;
+        }
+
+        .btn-green:hover {
+            background: #166534;
+        }
+
+        .btn-dark {
+            background: #101828;
+        }
+
+        .btn-dark:hover {
+            background: #344054;
+        }
+
+        .alert {
+            padding: 14px 16px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background: #DCFCE7;
+            color: #166534;
+            border: 1px solid #BBF7D0;
+        }
+
+        .alert-error {
+            background: #FEE2E2;
+            color: #991B1B;
+            border: 1px solid #FECACA;
+        }
+
+        /* GRAFIK */
+
+        .chart-wrapper {
+            overflow-x: auto;
+            padding: 10px 0 5px;
+        }
+
+        .chart {
+            display: flex;
+            align-items: end;
+            gap: 15px;
+            min-width: 500px;
+            height: 245px;
+            padding: 15px 10px 0;
+            border-bottom: 1px solid #EAECF0;
+        }
+
+        .chart-month {
+            flex: 1;
+            min-width: 55px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: end;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chart-bars {
+            width: 100%;
+            height: 190px;
+            display: flex;
+            justify-content: center;
+            align-items: end;
+            gap: 5px;
+            border-bottom: 1px solid #EAECF0;
+        }
+
+        .chart-bar {
+            width: 24px;
+            max-width: 40%;
+            min-height: 2px;
+            border-radius: 5px 5px 0 0;
+            transition: .2s;
+        }
+
+        .chart-bar.income {
+            background: #16A34A;
+        }
+
+        .chart-bar.expense {
+            background: #EF4444;
+        }
+
+        .chart-month-label {
+            font-size: 11px;
+            color: #667085;
+            white-space: nowrap;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            font-size: 13px;
+            color: #475467;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+        }
+
+        /* FORM PENGELUARAN */
+
+        .expense-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-help {
+            font-size: 12px;
+            color: #667085;
+            margin-top: 5px;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        /* TABEL */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .finance-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        .finance-table th {
+            background: #F9FAFB;
+            color: #475467;
+            text-align: left;
+            padding: 13px;
+            font-size: 12px;
+            border-bottom: 1px solid #EAECF0;
+            white-space: nowrap;
+        }
+
+        .finance-table td {
+            padding: 14px 13px;
+            border-bottom: 1px solid #EAECF0;
+            font-size: 13px;
+            color: #344054;
+            vertical-align: middle;
+        }
+
+        .finance-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .type-badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .type-income {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .type-expense {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .proof-link {
+            color: #2563EB;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .empty-data {
+            text-align: center;
+            padding: 35px 15px;
+            color: #667085;
+        }
+
+        .negative-profit {
+            color: #DC2626 !important;
+        }
+
+        @media(max-width:1100px) {
+            .finance-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:768px) {
+            .admin-layout {
+                flex-direction: column;
+            }
+
+            .admin-sidebar {
+                width: 100%;
+                min-width: 100%;
+                padding: 15px;
+            }
+
+            .sidebar-logo {
+                margin-bottom: 15px;
+            }
+
+            .sidebar-menu {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sidebar-bottom {
+                margin-top: 10px;
+            }
+
+            .admin-content {
+                padding: 18px;
+            }
+
+            .expense-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+        }
+
+        @media(max-width:480px) {
+            .finance-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .filter-form,
+            .filter-form .form-group,
+            .filter-form .btn-admin {
+                width: 100%;
+            }
+
+            .content-card {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="admin-layout">
+<aside class="admin-sidebar">
+<a href="index.html" class="sidebar-logo">TRSTORE<span>18</span></a>
+<nav class="sidebar-menu">
+<a href="index.html">Dashboard</a>
+<a href="products.html">Manajemen Produk</a>
+<a href="categories.html">Manajemen Kategori</a>
+<a href="orders.html">Manajemen Pesanan</a>
+<a href="reports.html" class="active">Laporan Keuangan</a>
+<a href="settings.html">Pengaturan Website</a>
+</nav>
+<div class="sidebar-bottom">
+<a href="../index.html" target="_blank">Lihat Website</a>
+<a href="../auth/logout.html">Logout</a>
+</div>
+</aside>
+<main class="admin-content">
+<div class="page-heading"><div><h1>Laporan Keuangan</h1><p>Pantau pemasukan, pengeluaran, dan keuntungan TRSTORE18.</p></div>
+<a href="#" id="exportBtn" class="btn-admin btn-green">Export Laporan CSV</a></div>
+<div id="msg"></div>
+<div class="content-card"><div class="card-heading"><h2>Filter Periode Laporan</h2></div>
+<form id="filterForm" class="filter-form">
+<div class="form-group"><label for="start_date">Dari Tanggal</label><input type="date" id="start_date" name="start_date" class="form-control" required></div>
+<div class="form-group"><label for="end_date">Sampai Tanggal</label><input type="date" id="end_date" name="end_date" class="form-control" required></div>
+<button type="submit" class="btn-admin">Terapkan Filter</button>
+<a href="reports.html" class="btn-admin btn-dark">Reset</a>
+</form></div>
+<div class="finance-grid">
+<div class="finance-card"><small>Total Pemasukan</small><h2 class="income-color" id="fIncome"></h2></div>
+<div class="finance-card"><small>Total Pengeluaran</small><h2 class="expense-color" id="fExpense"></h2></div>
+<div class="finance-card"><small>Keuntungan / Kerugian Bersih</small><h2 id="fNet"></h2></div>
+<div class="finance-card"><small>Jumlah Transaksi</small><h2 class="transaction-color" id="fCount"></h2></div>
+</div>
+<div class="content-card"><div class="card-heading"><div><h2>Grafik Pemasukan dan Pengeluaran</h2><p style="margin:6px 0 0;color:#667085;font-size:13px">Perbandingan keuangan berdasarkan bulan.</p></div></div>
+<div id="chartBox"></div></div>
+<div class="content-card"><div class="card-heading"><div><h2>Tambah Pengeluaran</h2><p style="margin:6px 0 0;color:#667085;font-size:13px">Catat biaya operasional dan pengeluaran lainnya.</p></div></div>
+<form id="expenseForm" autocomplete="off"><div class="expense-form-grid">
+<div class="form-group"><label for="category">Kategori Pengeluaran *</label><select name="category" id="category" class="form-control" required><option value="">Pilih kategori</option></select></div>
+<div class="form-group"><label for="amount">Nominal Pengeluaran (Rp) *</label><input type="number" name="amount" id="amount" class="form-control" min="1" step="0.01" placeholder="Contoh: 500000" required></div>
+<div class="form-group"><label for="expense_date">Tanggal Pengeluaran *</label><input type="date" name="expense_date" id="expense_date" class="form-control" required></div>
+<div class="form-group"><label for="payment_method">Metode Pembayaran</label><select name="payment_method" id="payment_method" class="form-control"><option value="">Pilih metode</option><option value="Transfer Bank">Transfer Bank</option><option value="DANA">DANA</option><option value="Tunai">Tunai</option><option value="Lainnya">Lainnya</option></select></div>
+<div class="form-group full-width"><label for="description">Keterangan Pengeluaran *</label><textarea name="description" id="description" class="form-control" placeholder="Contoh: Pembelian perlengkapan packing laptop" required></textarea></div>
+<div class="form-group full-width"><label for="proof_image">Bukti Pembayaran / Pengeluaran</label><input type="file" name="proof_image" id="proof_image" class="form-control" accept=".jpg,.jpeg,.png,.webp,.pdf"><div class="form-help">Format JPG, PNG, WEBP, atau PDF. Maksimal 5 MB. Bukti bersifat opsional.</div></div>
+<div class="form-group full-width"><label for="notes">Catatan Tambahan</label><textarea name="notes" id="notes" class="form-control" placeholder="Catatan tambahan jika diperlukan..."></textarea></div>
+<div class="full-width"><button type="submit" class="btn-admin">+ Simpan Pengeluaran</button></div>
+</div></form></div>
+<div class="content-card"><div class="card-heading"><div><h2>Riwayat Transaksi Keuangan</h2><p style="margin:6px 0 0;color:#667085;font-size:13px" id="periodText"></p></div></div>
+<div class="table-wrapper"><table class="finance-table"><thead><tr><th>Tanggal</th><th>Nomor Transaksi</th><th>Jenis</th><th>Kategori</th><th>Keterangan</th><th>Nominal</th><th>Bukti</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<div class="content-card"><div class="card-heading"><h2>Ringkasan Laporan</h2></div>
+<div style="max-width:500px;margin-left:auto">
+<div style="display:flex;justify-content:space-between;padding:10px 0"><span>Total Pemasukan</span><strong class="income-color" id="rIncome"></strong></div>
+<div style="display:flex;justify-content:space-between;padding:10px 0"><span>Total Pengeluaran</span><strong class="expense-color" id="rExpense"></strong></div>
+<hr style="border:0;border-top:1px solid #EAECF0">
+<div style="display:flex;justify-content:space-between;padding:10px 0;font-size:17px"><strong>Keuntungan / Kerugian Bersih</strong><strong id="rNet"></strong></div>
+</div></div>
+</main>
+</div>
+<script>window.ROOT='../';</script>
+<script src="../assets/js/app.js"></script>
+<script>
+TR.ready.then(() => {
+const admin = TR.Auth.require('admin');
+const { e, DB } = TR; const rp = TR.rupiah;
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const validDate = s => { if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return false; const d = new Date(s + 'T00:00:00'); return !isNaN(d) && ymd(d) === s; };
+const now = new Date(), today = ymd(now);
+let start = TR.qs('start_date') || ymd(new Date(now.getFullYear(), now.getMonth(), 1)), end = TR.qs('end_date') || today;
+if (!validDate(start)) start = ymd(new Date(now.getFullYear(), now.getMonth(), 1));
+if (!validDate(end)) end = today;
+if (start > end) [start, end] = [end, start];
+const CATS = ['Operasional', 'Pembelian Stok', 'Pengiriman', 'Listrik & Internet', 'Gaji', 'Peralatan', 'Marketing', 'Transportasi', 'Lainnya'];
+const PM = ['Transfer Bank', 'DANA', 'Tunai', 'Lainnya'];
+const g = id => document.getElementById(id);
+g('start_date').value = start; g('end_date').value = end; g('expense_date').value = today;
+g('category').innerHTML += CATS.map(c => `<option value="${e(c)}">${e(c)}</option>`).join('');
+const ok = TR.flash('finance_success'), bad = TR.flash('finance_error');
+g('msg').innerHTML = (ok ? `<div class="alert alert-success">${e(ok)}</div>` : '') + (bad ? `<div class="alert alert-error">${e(bad)}</div>` : '');
+g('filterForm').addEventListener('submit', ev => { ev.preventDefault(); location.href = 'reports.html?start_date=' + g('start_date').value + '&end_date=' + g('end_date').value; });
+
+/* tambah pengeluaran */
+g('expenseForm').addEventListener('submit', async ev => {
+  ev.preventDefault(); const f = ev.target, errors = [];
+  const category = f.category.value.trim(), description = f.description.value.trim(), amount = f.amount.value, date = f.expense_date.value, pm = f.payment_method.value.trim(), notes = f.notes.value.trim();
+  if (!CATS.includes(category)) errors.push('Kategori pengeluaran tidak valid.');
+  if (!description) errors.push('Keterangan pengeluaran wajib diisi.');
+  if (amount === '' || isNaN(amount) || +amount <= 0) errors.push('Nominal pengeluaran harus lebih dari nol.');
+  if (!validDate(date)) errors.push('Tanggal pengeluaran tidak valid.');
+  if (pm && !PM.includes(pm)) errors.push('Metode pembayaran tidak valid.');
+  let proof = null; const file = f.proof_image.files[0];
+  if (file) {
+    const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'application/pdf': 'pdf' }[file.type];
+    if (file.size > 5 * 1024 * 1024) errors.push('Ukuran bukti maksimal 5 MB.');
+    else if (!ext) errors.push('Format bukti harus JPG, PNG, WEBP, atau PDF.');
+    else if (!errors.length) proof = await TR.Files.put(file, 'expenses', ext);
+  }
+  if (errors.length) { TR.flash('finance_error', errors.join(' ')); location.reload(); return; }
+  const num = 'EXP-' + date.replace(/-/g, '').slice(0, 0) + today.replace(/-/g, '') + '-' + TR.hex(3).toUpperCase();
+  DB.insert('expenses', { expense_number: num, category, description, amount: +amount, expense_date: date, payment_method: pm || null, proof_image: proof, notes: notes || null, created_by: admin.user_id });
+  TR.flash('finance_success', 'Pengeluaran berhasil ditambahkan. Nomor transaksi: ' + num); location.reload();
+});
+
+/* data */
+const inRange = s => { const d = String(s).slice(0, 10); return d >= start && d <= end; };
+const latest = {}; DB.t('payments').forEach(p => { if (!latest[p.order_id] || p.id > latest[p.order_id].id) latest[p.order_id] = p; });
+const incomes = Object.values(latest).map(p => ({ p, o: DB.find('orders', p.order_id) }))
+  .filter(x => x.o && x.p.payment_status === 'success' && x.o.payment_status === 'paid' && inRange(x.p.paid_at || x.p.created_at))
+  .map(x => ({ date: x.p.paid_at || x.p.created_at, number: x.o.order_number, customer: x.o.customer_name, amount: +x.p.amount, id: x.p.id }))
+  .sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
+const expenses = DB.t('expenses').filter(x => inRange(x.expense_date)).sort((a, b) => a.expense_date.localeCompare(b.expense_date) || a.id - b.id);
+const totalIncome = incomes.reduce((s, x) => s + x.amount, 0), totalExpense = expenses.reduce((s, x) => s + Number(x.amount), 0);
+const net = totalIncome - totalExpense, count = incomes.length + expenses.length;
+
+g('fIncome').textContent = g('rIncome').textContent = rp(totalIncome);
+g('fExpense').textContent = g('rExpense').textContent = rp(totalExpense);
+for (const id of ['fNet', 'rNet']) { g(id).textContent = rp(net); g(id).className = net < 0 ? 'negative-profit' : 'profit-color'; }
+g('fCount').textContent = TR.numberFormat(count);
+g('periodText').textContent = 'Periode ' + TR.fmt(start + ' 00:00:00', 'd/m/Y') + ' sampai ' + TR.fmt(end + ' 00:00:00', 'd/m/Y');
+
+/* grafik per bulan */
+const monthly = {}; let cur = new Date(+start.slice(0, 4), +start.slice(5, 7) - 1, 1); const last = new Date(+end.slice(0, 4), +end.slice(5, 7) - 1, 1);
+while (cur <= last) { monthly[cur.getFullYear() + '-' + pad(cur.getMonth() + 1)] = { label: TR.fmt(ymd(cur) + ' 00:00:00', 'M Y'), income: 0, expense: 0 }; cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1); }
+incomes.forEach(x => { const m = monthly[x.date.slice(0, 7)]; if (m) m.income += x.amount; });
+expenses.forEach(x => { const m = monthly[x.expense_date.slice(0, 7)]; if (m) m.expense += Number(x.amount); });
+const months = Object.values(monthly), maxV = Math.max(1, ...months.flatMap(m => [m.income, m.expense]));
+g('chartBox').innerHTML = months.length ? `<div class="chart-wrapper"><div class="chart">${months.map(m => `<div class="chart-month"><div class="chart-bars">
+  <div class="chart-bar income" style="height:${Math.max(1, m.income / maxV * 100)}%" title="Pemasukan: ${e(rp(m.income))}"></div>
+  <div class="chart-bar expense" style="height:${Math.max(1, m.expense / maxV * 100)}%" title="Pengeluaran: ${e(rp(m.expense))}"></div></div>
+  <div class="chart-month-label">${e(m.label)}</div></div>`).join('')}</div></div>
+  <div class="chart-legend"><div class="legend-item"><span class="legend-dot" style="background:#16A34A"></span>Pemasukan</div><div class="legend-item"><span class="legend-dot" style="background:#EF4444"></span>Pengeluaran</div></div>`
+  : '<div class="empty-data">Belum ada data grafik untuk periode ini.</div>';
+
+/* tabel */
+const tx = [...incomes.map(x => ({ date: x.date, number: x.number, type: 'income', category: 'Pembayaran Pesanan', description: 'Pembayaran dari ' + (x.customer || 'Pelanggan'), amount: x.amount, proof: null })),
+  ...expenses.map(x => ({ date: x.expense_date + ' 00:00:00', number: x.expense_number, type: 'expense', category: x.category, description: x.description, amount: Number(x.amount), proof: x.proof_image }))]
+  .sort((a, b) => b.date.localeCompare(a.date));
+g('rows').innerHTML = tx.length ? tx.map(t => `<tr><td>${TR.fmt(t.date, 'd/m/Y H:i')}</td><td><strong>${e(t.number)}</strong></td>
+  <td>${t.type === 'income' ? '<span class="type-badge type-income">Pemasukan</span>' : '<span class="type-badge type-expense">Pengeluaran</span>'}</td>
+  <td>${e(t.category)}</td><td>${e(t.description)}</td>
+  <td><strong class="${t.type === 'income' ? 'income-color' : 'expense-color'}">${t.type === 'income' ? '+' : '-'} ${rp(t.amount)}</strong></td>
+  <td>${t.proof ? `<a href="${e(TR.Files.url(t.proof))}" target="_blank" rel="noopener" class="proof-link">Lihat Bukti</a>` : t.type === 'income' ? '<span style="color:#667085">Pesanan</span>' : '<span style="color:#98A2B3">-</span>'}</td></tr>`).join('')
+  : '<tr><td colspan="7" class="empty-data">Belum ada transaksi pada periode ini.</td></tr>';
+
+/* export CSV */
+g('exportBtn').addEventListener('click', ev => {
+  ev.preventDefault();
+  const safe = v => { v = String(v ?? ''); return /^[\s]*[=+\-@]/.test(v) ? "'" + v : v; };
+  const q = v => { v = String(v ?? ''); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const ledger = [...incomes.map(x => ({ date: x.date, number: x.number, type: 'Pemasukan', category: 'Pembayaran Pesanan', description: 'Pembayaran dari ' + (x.customer || 'Pelanggan'), income: x.amount, expense: 0 })),
+    ...expenses.map(x => ({ date: x.expense_date + ' 00:00:00', number: x.expense_number, type: 'Pengeluaran', category: x.category, description: x.description, income: 0, expense: Number(x.amount) }))]
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const rows = [['LAPORAN KEUANGAN TRSTORE18'], ['Periode', start + ' sampai ' + end], [], ['No', 'Tanggal', 'Nomor Transaksi', 'Jenis Transaksi', 'Kategori', 'Keterangan', 'Pemasukan (Rp)', 'Pengeluaran (Rp)', 'Saldo Berjalan (Rp)']];
+  let bal = 0; ledger.forEach((r, i) => { bal += r.income - r.expense; rows.push([i + 1, TR.fmt(r.date, 'd-m-Y H:i'), safe(r.number), safe(r.type), safe(r.category), safe(r.description), r.income, r.expense, bal]); });
+  rows.push([], ['TOTAL', '', '', '', '', '', totalIncome, totalExpense, net], [], ['Total Pemasukan', totalIncome], ['Total Pengeluaran', totalExpense], ['Keuntungan / Kerugian Bersih', net], ['Jumlah Transaksi', count]);
+  const blob = new Blob(['\uFEFF' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=UTF-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'laporan-keuangan-TRSTORE18-' + start + '-sampai-' + end + '.csv'; a.click();
+});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - TRSTORE18</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: linear-gradient(135deg, #101828, #2563EB, #8B5CF6);
+        }
+
+        .auth-card {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.2);
+        }
+
+        .auth-card h1 {
+            margin-bottom: 8px;
+        }
+
+        .auth-card p {
+            color: #667085;
+            margin-bottom: 25px;
+        }
+
+        .auth-card input {
+            width: 100%;
+            padding: 13px;
+            margin: 8px 0 18px;
+            border: 1px solid #EAECF0;
+            border-radius: 9px;
+        }
+
+        .auth-card button {
+            width: 100%;
+        }
+
+        .auth-card .btn {
+            width: 100%;
+        }
+
+        .auth-error {
+            background: #FEE2E2;
+            color: #B91C1C;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+<div class="auth-page">
+    <div class="auth-card">
+        <a href="../index.html" class="logo">TRSTORE<span>18</span></a>
+        <br><br>
+        <h1>Selamat Datang!</h1>
+        <p>Login untuk melanjutkan ke TRSTORE18.</p>
+        <div class="auth-error" id="error" style="display:none"></div>
+        <form id="loginForm">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Masukkan email" autocomplete="email" required>
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Masukkan password" autocomplete="current-password" required>
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        <br>
+        <p>Belum punya akun? <a href="register.html" style="color:#2563EB">Daftar sekarang</a></p>
+        <a href="../index.html">← Kembali ke Homepage</a>
+    </div>
+</div>
+<script>window.ROOT='../';</script>
+<script src="../assets/js/app.js"></script>
+<script>
+TR.ready.then(() => {
+const { DB, Auth, sha256 } = TR;
+const u0 = Auth.user();
+if (u0) location.replace(u0.user_role === 'admin' ? '../admin/index.html' : '../index.html');
+document.getElementById('loginForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const f = ev.target;
+  const email = f.email.value.trim().toLowerCase(), pass = f.password.value;
+  const user = DB.t('users').find(x => x.email.toLowerCase() === email && x.status === 'active');
+  if (user && user.password === sha256(pass)) {
+    Auth.login(user);
+    location.href = user.role === 'admin' ? '../admin/index.html' : '../index.html';
+  } else {
+    const box = document.getElementById('error');
+    box.textContent = 'Email atau password salah.'; box.style.display = '';
+  }
+});
+});
+</script>
+</body>
+</html>
